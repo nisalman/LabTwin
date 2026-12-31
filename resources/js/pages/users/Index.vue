@@ -33,7 +33,7 @@ const askDelete = (user: User) =>
                 :key="user.id"
                 class="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 border-t border-outline-variant py-3 first:border-0 md:grid-cols-[auto_2fr_2fr_6rem_auto]"
             >
-                <PersonAvatar :photo="user.photo" :initials="user.initials" />
+                <PersonAvatar :photo="user.photo" :initials="user.initials" :user-id="user.id" />
                 <div class="min-w-0">
                     <p class="truncate text-title">{{ user.full_name }}{{ user.id === me ? ' (you)' : '' }}</p>
                     <p class="truncate text-body text-on-surface-variant">{{ user.email }}</p>

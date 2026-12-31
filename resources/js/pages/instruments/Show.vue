@@ -94,7 +94,7 @@ const deleting = ref<DeleteTarget | null>(null);
             </div>
 
             <div class="grid gap-4 sm:max-lg:grid-cols-2">
-                <InstrumentPhoto :photo="instrument.photo" icon-size="4rem" class="aspect-[4/3] w-full rounded-lg" />
+                <InstrumentPhoto :photo="instrument.photo" :building-id="instrument.location?.building?.id" icon-size="4rem" class="aspect-[4/3] w-full rounded-lg" />
                 <figure class="self-start rounded-lg bg-white p-4 text-center text-black">
                     <div v-if="barcode" class="[&>svg]:mx-auto [&>svg]:h-16 [&>svg]:w-full" v-html="barcode" />
                     <p v-else class="text-body">This code has characters that a barcode cannot show.</p>

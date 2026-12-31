@@ -2,68 +2,110 @@
 
 :root {
     color-scheme: light;
-    --md-sys-color-primary: #006b55;
+    --md-sys-color-primary: #0f4ceb;
     --md-sys-color-on-primary: #ffffff;
-    --md-sys-color-primary-container: #85f7d3;
-    --md-sys-color-on-primary-container: #00513f;
-    --md-sys-color-inverse-primary: #68dab8;
-    --md-sys-color-secondary: #49626d;
+    --md-sys-color-primary-container: #dde1ff;
+    --md-sys-color-on-primary-container: #0037b9;
+    --md-sys-color-inverse-primary: #b8c4ff;
+    --md-sys-color-secondary: #2d6957;
     --md-sys-color-on-secondary: #ffffff;
-    --md-sys-color-secondary-container: #cce7f4;
-    --md-sys-color-on-secondary-container: #324a55;
-    --md-sys-color-tertiary: #954a04;
+    --md-sys-color-secondary-container: #b2efd8;
+    --md-sys-color-on-secondary-container: #0f5040;
+    --md-sys-color-tertiary: #b42902;
     --md-sys-color-on-tertiary: #ffffff;
-    --md-sys-color-tertiary-container: #ffdcc6;
-    --md-sys-color-on-tertiary-container: #723600;
+    --md-sys-color-tertiary-container: #ffdad2;
+    --md-sys-color-on-tertiary-container: #8a1c00;
     --md-sys-color-error: #ba1a1a;
     --md-sys-color-on-error: #ffffff;
     --md-sys-color-error-container: #ffdad6;
     --md-sys-color-on-error-container: #93000a;
-    --md-sys-color-surface: #f7fafc;
-    --md-sys-color-on-surface: #181c1e;
-    --md-sys-color-on-surface-variant: #3f484d;
+    --md-sys-color-surface: #fbf8ff;
+    --md-sys-color-on-surface: #1a1b23;
+    --md-sys-color-on-surface-variant: #434656;
     --md-sys-color-surface-container-lowest: #ffffff;
-    --md-sys-color-surface-container-low: #f1f4f6;
-    --md-sys-color-surface-container: #ebeef1;
-    --md-sys-color-surface-container-high: #e6e8eb;
-    --md-sys-color-surface-container-highest: #e0e3e5;
-    --md-sys-color-inverse-surface: #2d3133;
-    --md-sys-color-inverse-on-surface: #eef1f4;
-    --md-sys-color-outline: #6f787e;
-    --md-sys-color-outline-variant: #bec8ce;
+    --md-sys-color-surface-container-low: #f4f2fd;
+    --md-sys-color-surface-container: #eeedf8;
+    --md-sys-color-surface-container-high: #e8e7f2;
+    --md-sys-color-surface-container-highest: #e2e1ec;
+    --md-sys-color-inverse-surface: #2f3038;
+    --md-sys-color-inverse-on-surface: #f1f0fa;
+    --md-sys-color-outline: #737688;
+    --md-sys-color-outline-variant: #c3c5d9;
     --md-sys-color-scrim: #000000;
 }
 
 :root.dark {
     color-scheme: dark;
-    --md-sys-color-primary: #68dab8;
-    --md-sys-color-on-primary: #00382b;
-    --md-sys-color-primary-container: #00513f;
-    --md-sys-color-on-primary-container: #85f7d3;
-    --md-sys-color-inverse-primary: #006b55;
-    --md-sys-color-secondary: #b0cbd8;
-    --md-sys-color-on-secondary: #1a343e;
-    --md-sys-color-secondary-container: #324a55;
-    --md-sys-color-on-secondary-container: #cce7f4;
-    --md-sys-color-tertiary: #ffb786;
-    --md-sys-color-on-tertiary: #502400;
-    --md-sys-color-tertiary-container: #723600;
-    --md-sys-color-on-tertiary-container: #ffdcc6;
+    --md-sys-color-primary: #b8c4ff;
+    --md-sys-color-on-primary: #002584;
+    --md-sys-color-primary-container: #0037b9;
+    --md-sys-color-on-primary-container: #dde1ff;
+    --md-sys-color-inverse-primary: #0f4ceb;
+    --md-sys-color-secondary: #96d3bd;
+    --md-sys-color-on-secondary: #00382b;
+    --md-sys-color-secondary-container: #0f5040;
+    --md-sys-color-on-secondary-container: #b2efd8;
+    --md-sys-color-tertiary: #ffb4a2;
+    --md-sys-color-on-tertiary: #621100;
+    --md-sys-color-tertiary-container: #8a1c00;
+    --md-sys-color-on-tertiary-container: #ffdad2;
     --md-sys-color-error: #ffb4ab;
     --md-sys-color-on-error: #690005;
     --md-sys-color-error-container: #93000a;
     --md-sys-color-on-error-container: #ffdad6;
-    --md-sys-color-surface: #101416;
-    --md-sys-color-on-surface: #e0e3e5;
-    --md-sys-color-on-surface-variant: #bec8ce;
-    --md-sys-color-surface-container-lowest: #0b0f11;
-    --md-sys-color-surface-container-low: #181c1e;
-    --md-sys-color-surface-container: #1c2022;
-    --md-sys-color-surface-container-high: #272b2d;
-    --md-sys-color-surface-container-highest: #313538;
-    --md-sys-color-inverse-surface: #e0e3e5;
-    --md-sys-color-inverse-on-surface: #2d3133;
-    --md-sys-color-outline: #899297;
-    --md-sys-color-outline-variant: #3f484d;
+    --md-sys-color-surface: #12131a;
+    --md-sys-color-on-surface: #e2e1ec;
+    --md-sys-color-on-surface-variant: #c3c5d9;
+    --md-sys-color-surface-container-lowest: #0c0e15;
+    --md-sys-color-surface-container-low: #1a1b23;
+    --md-sys-color-surface-container: #1e1f27;
+    --md-sys-color-surface-container-high: #282931;
+    --md-sys-color-surface-container-highest: #33343c;
+    --md-sys-color-inverse-surface: #e2e1ec;
+    --md-sys-color-inverse-on-surface: #2f3038;
+    --md-sys-color-outline: #8d90a2;
+    --md-sys-color-outline-variant: #434656;
     --md-sys-color-scrim: #000000;
+}
+
+[data-accent='blue'] {
+    --accent: #3a66ff;
+    --accent-edge: #b8c4ff;
+    --accent-container: light-dark(#dde1ff, #0037b9);
+    --on-accent-container: light-dark(#0037b9, #dde1ff);
+}
+
+[data-accent='orange'] {
+    --accent: #b75b00;
+    --accent-edge: #ffb785;
+    --accent-container: light-dark(#ffdcc6, #723700);
+    --on-accent-container: light-dark(#723700, #ffdcc6);
+}
+
+[data-accent='green'] {
+    --accent: #008469;
+    --accent-edge: #68dab8;
+    --accent-container: light-dark(#adf0d8, #00513f);
+    --on-accent-container: light-dark(#00513f, #adf0d8);
+}
+
+[data-accent='magenta'] {
+    --accent: #dc1f7b;
+    --accent-edge: #ffb0c8;
+    --accent-container: light-dark(#ffd9e2, #8e004b);
+    --on-accent-container: light-dark(#8e004b, #ffd9e2);
+}
+
+[data-accent='violet'] {
+    --accent: #864dfe;
+    --accent-edge: #d0bcff;
+    --accent-container: light-dark(#e9ddff, #5600ca);
+    --on-accent-container: light-dark(#5600ca, #e9ddff);
+}
+
+[data-accent='teal'] {
+    --accent: #007f9d;
+    --accent-edge: #6bd3f8;
+    --accent-container: light-dark(#b8eaff, #004d61);
+    --on-accent-container: light-dark(#004d61, #b8eaff);
 }

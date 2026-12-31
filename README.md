@@ -91,6 +91,6 @@ composer check
 This runs the code style check, static analysis, the tests and the TypeScript check.
 
 - **Pages** are in `resources/js/pages`, one Vue file per page. Material components start with `Md` in `resources/js/components`.
-- **Colours** come from the brand colours in `scripts/material-theme.mjs`. Change them there and run `npm run theme`. Type, shape and motion are in `resources/css/app.css`.
+- **Colours** are set at the top of `scripts/material-theme.mjs`: three for the theme and six accents. Change them there and run `npm run theme`. Every building gets one of the accents and keeps it on all pages. Type, shape and motion are in `resources/css/app.css`.
 - **Links to the backend** use functions generated from the routes, for example `show.url(id)` from `@/routes/instruments`.
 - **Icons** are Material Symbols, listed in `resources/js/lib/icons.ts`.

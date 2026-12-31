@@ -47,11 +47,13 @@
     --color-outline-variant: var(--md-sys-color-outline-variant);
     --color-scrim: var(--md-sys-color-scrim);
 
-    /* Door signs keep their petrol in both themes, like the real ones. */
-    --color-sign: #00465a;
-    --color-on-sign: #ffffff;
-    --color-on-sign-variant: #b9dbe4;
-    --color-sign-edge: #179c7d;
+    --color-brand: #2457f5;
+
+    /* Set by the nearest data-accent attribute, see material-theme.css */
+    --color-accent: var(--accent);
+    --color-accent-edge: var(--accent-edge);
+    --color-accent-container: var(--accent-container);
+    --color-on-accent-container: var(--on-accent-container);
 
     --font-sans: 'Commissioner Variable', ui-sans-serif, system-ui, sans-serif;
 }
@@ -190,12 +192,25 @@
     }
 }
 
-/* The door sign: petrol with a green edge. */
+/* A door sign in the colour of its building. */
 @utility sign {
     --edge: 0.5rem;
-    background: linear-gradient(to right, var(--color-sign-edge) var(--edge), var(--color-sign) var(--edge));
-    color: var(--color-on-sign);
+    background: linear-gradient(to right, var(--accent-edge) var(--edge), var(--accent) var(--edge));
+    color: #fff;
     padding-left: var(--edge);
+}
+
+/* A pane with its building's colour along the top. */
+@utility pane-accent {
+    padding-top: --spacing(7);
+    background: linear-gradient(var(--accent) 0.5rem, var(--color-surface) 0.5rem);
+}
+
+/* The sign-in panel shows every building colour at once. */
+@utility sign-stripes {
+    --bands:
+        var(--color-brand) 0 66%, #7a3ff2 0 73%, #d81b78 0 80%, #f0532d 0 87%, #f07a00 0 94%, #179c7d 0;
+    background: linear-gradient(115deg, var(--bands));
 }
 
 /* Text written in the imprint editor. */

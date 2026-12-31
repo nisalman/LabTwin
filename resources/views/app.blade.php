@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#00465a">
+    <meta name="theme-color" content="#2457f5">
     @if ($appearance === 'system')
         {{-- Before the first paint, so that a dark screen does not flash white. --}}
         <script>

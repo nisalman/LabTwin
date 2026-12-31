@@ -8,6 +8,7 @@ import MdSnackbar from '@/components/MdSnackbar.vue';
 import PersonAvatar from '@/components/PersonAvatar.vue';
 import SearchBar from '@/components/SearchBar.vue';
 import { useBarcodeScanner } from '@/composables/useBarcodeScanner';
+import type { Accent } from '@/lib/accent';
 import type { IconName } from '@/lib/icons';
 import { dashboard, imprint, locations, login, logout } from '@/routes';
 import { index as instruments } from '@/routes/instruments';
@@ -24,23 +25,24 @@ interface Destination {
     activeIcon: IconName;
     href: string;
     section: string;
+    accent: Accent;
 }
 
 const destinations = computed<Destination[]>(() => {
     const find: Destination = {
-        label: 'Instruments', icon: 'instrument', activeIcon: 'instrumentFill', href: instruments.url(), section: '/instruments',
+        label: 'Instruments', icon: 'instrument', activeIcon: 'instrumentFill', href: instruments.url(), section: '/instruments', accent: 'magenta',
     };
 
     if (!user.value) return [find];
 
     return [
-        { label: 'Overview', icon: 'overview', activeIcon: 'overviewFill', href: dashboard.url(), section: '/dashboard' },
+        { label: 'Overview', icon: 'overview', activeIcon: 'overviewFill', href: dashboard.url(), section: '/dashboard', accent: 'blue' },
         find,
-        { label: 'Locations', icon: 'location', activeIcon: 'locationFill', href: locations.url(), section: '/locations' },
+        { label: 'Locations', icon: 'location', activeIcon: 'locationFill', href: locations.url(), section: '/locations', accent: 'green' },
         ...(user.value.isAdmin
-            ? [{ label: 'Users', icon: 'users', activeIcon: 'usersFill', href: users.url(), section: '/users' } as Destination]
+            ? [{ label: 'Users', icon: 'users', activeIcon: 'usersFill', href: users.url(), section: '/users', accent: 'orange' } as Destination]
             : []),
-        { label: 'Settings', icon: 'settings', activeIcon: 'settingsFill', href: profile.url(), section: '/settings' },
+        { label: 'Settings', icon: 'settings', activeIcon: 'settingsFill', href: profile.url(), section: '/settings', accent: 'violet' },
     ];
 });
 
@@ -69,11 +71,12 @@ useBarcodeScanner((code) => router.visit(instruments.url({ query: { q: code, ope
                     :key="item.section"
                     :href="item.href"
                     prefetch
+                    :data-accent="item.accent"
                     :aria-current="isActive(item.section) ? 'page' : undefined"
-                    class="group flex flex-col items-center gap-1 rounded-[1.75rem] py-1.5 text-label-sm text-on-surface-variant lg:state-layer lg:min-h-14 lg:flex-row lg:gap-3 lg:px-4 lg:text-label lg:aria-[current=page]:bg-secondary-container lg:aria-[current=page]:text-on-secondary-container"
+                    class="group flex flex-col items-center gap-1 rounded-[1.75rem] py-1.5 text-label-sm text-on-surface-variant lg:state-layer lg:min-h-14 lg:flex-row lg:gap-3 lg:px-4 lg:text-label lg:aria-[current=page]:bg-accent-container lg:aria-[current=page]:text-on-accent-container"
                 >
                     <span
-                        class="grid h-8 w-14 place-items-center rounded-lg transition-colors group-hover:bg-on-surface/8 group-aria-[current=page]:bg-secondary-container group-aria-[current=page]:text-on-secondary-container lg:h-auto lg:w-auto lg:bg-transparent!"
+                        class="grid h-8 w-14 place-items-center rounded-lg transition-colors group-hover:bg-on-surface/8 group-aria-[current=page]:bg-accent-container group-aria-[current=page]:text-on-accent-container lg:h-auto lg:w-auto lg:bg-transparent!"
                     >
                         <MdIcon :name="isActive(item.section) ? item.activeIcon : item.icon" />
                     </span>
@@ -84,7 +87,7 @@ useBarcodeScanner((code) => router.visit(instruments.url({ query: { q: code, ope
             <div class="mt-auto grid gap-3">
                 <template v-if="user">
                     <div class="flex items-center gap-3 px-3 max-lg:justify-center max-lg:px-0">
-                        <PersonAvatar :photo="user.photo" :initials="user.initials" />
+                        <PersonAvatar :photo="user.photo" :initials="user.initials" :user-id="user.id" />
                         <div class="min-w-0 max-lg:hidden">
                             <p class="truncate text-label">{{ user.name }}</p>
                             <p class="truncate text-body-sm text-on-surface-variant">{{ user.email }}</p>
@@ -108,7 +111,7 @@ useBarcodeScanner((code) => router.visit(instruments.url({ query: { q: code, ope
                 <Link href="/" aria-label="LabTwin home" class="rounded-sm"><BrandMark /></Link>
                 <MdButton v-if="!user" :href="login.url()" variant="text">Sign in</MdButton>
                 <Link v-else :href="profile.url()" aria-label="Your profile" class="rounded-[1.25rem]">
-                    <PersonAvatar :photo="user.photo" :initials="user.initials" />
+                    <PersonAvatar :photo="user.photo" :initials="user.initials" :user-id="user.id" />
                 </Link>
             </div>
 
@@ -134,11 +137,12 @@ useBarcodeScanner((code) => router.visit(instruments.url({ query: { q: code, ope
             v-for="item in destinations"
             :key="item.section"
             :href="item.href"
-            :aria-current="isActive(item.section) ? 'page' : undefined"
+            :data-accent="item.accent"
+                    :aria-current="isActive(item.section) ? 'page' : undefined"
             class="group flex min-w-0 flex-1 flex-col items-center gap-1 py-3 text-label-sm text-on-surface-variant aria-[current=page]:text-on-surface"
         >
             <span
-                class="grid h-8 w-14 place-items-center rounded-lg transition-colors group-aria-[current=page]:bg-secondary-container group-aria-[current=page]:text-on-secondary-container"
+                class="grid h-8 w-14 place-items-center rounded-lg transition-colors group-aria-[current=page]:bg-accent-container group-aria-[current=page]:text-on-accent-container"
             >
                 <MdIcon :name="isActive(item.section) ? item.activeIcon : item.icon" />
             </span>
