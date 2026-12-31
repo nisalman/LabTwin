@@ -1,20 +1,33 @@
 {
+    "$schema": "https://www.schemastore.org/package.json",
     "private": true,
+    "type": "module",
     "scripts": {
+        "build": "vite build",
         "dev": "vite",
-        "build": "vite build"
+        "theme": "node scripts/material-theme.mjs",
+        "types": "vue-tsc --noEmit"
     },
     "devDependencies": {
-        "@popperjs/core": "^2.11.6",
-        "axios": "^1.1.2",
-        "bootstrap": "^5.2.3",
-        "laravel-vite-plugin": "^0.7.2",
-        "lodash": "^4.17.19",
-        "postcss": "^8.1.14",
-        "sass": "^1.56.1",
-        "vite": "^4.0.0"
+        "@fontsource-variable/commissioner": "^6.0.2",
+        "@inertiajs/vite": "^3.12.0",
+        "@inertiajs/vue3": "^3.12.0",
+        "@laravel/vite-plugin-wayfinder": "^0.1.15",
+        "@material-symbols/svg-400": "^0.51.0",
+        "@material/material-color-utilities": "^0.4.0",
+        "@tailwindcss/vite": "^4.0.0",
+        "@types/node": "^26.6.12",
+        "@vitejs/plugin-vue": "^6.1.2",
+        "concurrently": "^10.0.3",
+        "laravel-vite-plugin": "^3.1",
+        "tailwindcss": "^4.0.0",
+        "typescript": "^6.0.3",
+        "vite": "^8.0.0",
+        "vue": "^3.5.48",
+        "vue-tsc": "^3.4.5"
     },
-    "dependencies": {
-        "react-scripts": "^5.0.1"
-    }
+    "optionalDependencies": {
+        "@laravel/multiplex": "^0.4.1"
+    },
+    "name": "labtwin"
 }

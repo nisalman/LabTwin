@@ -1,0 +1,267 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/commissioner/wght.css';
+@import './material-theme.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Material 3 as Tailwind tokens. Only these names exist: Tailwind's own
+ * colours, radii and shadows are switched off so that nothing drifts away
+ * from the design system.
+ */
+@theme inline {
+    --color-*: initial;
+    --color-transparent: transparent;
+    --color-current: currentColor;
+    --color-white: #fff;
+    --color-black: #000;
+
+    --color-primary: var(--md-sys-color-primary);
+    --color-on-primary: var(--md-sys-color-on-primary);
+    --color-primary-container: var(--md-sys-color-primary-container);
+    --color-on-primary-container: var(--md-sys-color-on-primary-container);
+    --color-secondary: var(--md-sys-color-secondary);
+    --color-on-secondary: var(--md-sys-color-on-secondary);
+    --color-secondary-container: var(--md-sys-color-secondary-container);
+    --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+    --color-tertiary: var(--md-sys-color-tertiary);
+    --color-on-tertiary: var(--md-sys-color-on-tertiary);
+    --color-tertiary-container: var(--md-sys-color-tertiary-container);
+    --color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
+    --color-error: var(--md-sys-color-error);
+    --color-on-error: var(--md-sys-color-on-error);
+    --color-error-container: var(--md-sys-color-error-container);
+    --color-on-error-container: var(--md-sys-color-on-error-container);
+    --color-surface: var(--md-sys-color-surface);
+    --color-on-surface: var(--md-sys-color-on-surface);
+    --color-on-surface-variant: var(--md-sys-color-on-surface-variant);
+    --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
+    --color-surface-container-low: var(--md-sys-color-surface-container-low);
+    --color-surface-container: var(--md-sys-color-surface-container);
+    --color-surface-container-high: var(--md-sys-color-surface-container-high);
+    --color-surface-container-highest: var(--md-sys-color-surface-container-highest);
+    --color-inverse-surface: var(--md-sys-color-inverse-surface);
+    --color-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
+    --color-inverse-primary: var(--md-sys-color-inverse-primary);
+    --color-outline: var(--md-sys-color-outline);
+    --color-outline-variant: var(--md-sys-color-outline-variant);
+    --color-scrim: var(--md-sys-color-scrim);
+
+    /* Door signs keep their petrol in both themes, like the real ones. */
+    --color-sign: #00465a;
+    --color-on-sign: #ffffff;
+    --color-on-sign-variant: #b9dbe4;
+    --color-sign-edge: #179c7d;
+
+    --font-sans: 'Commissioner Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+    /* Shape */
+    --radius-*: initial;
+    --radius-xs: 0.25rem;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.75rem;
+    --radius-2xl: 2rem;
+
+    /* Elevation */
+    --shadow-*: initial;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+    --shadow-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+    --shadow-3: 0 1px 3px rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
+
+    /* Motion */
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+    /* Window size classes: medium, expanded, large */
+    --breakpoint-*: initial;
+    --breakpoint-sm: 37.5rem;
+    --breakpoint-md: 52.5rem;
+    --breakpoint-lg: 75rem;
+
+    /* Type scale */
+    --text-*: initial;
+    --text-display: 2.8125rem;
+    --text-display--line-height: 3.25rem;
+    --text-display--letter-spacing: -0.02em;
+    --text-display--font-weight: 600;
+    --text-headline: 2rem;
+    --text-headline--line-height: 2.5rem;
+    --text-headline--letter-spacing: -0.015em;
+    --text-headline--font-weight: 600;
+    --text-headline-sm: 1.5rem;
+    --text-headline-sm--line-height: 2rem;
+    --text-headline-sm--letter-spacing: -0.01em;
+    --text-headline-sm--font-weight: 600;
+    --text-title-lg: 1.375rem;
+    --text-title-lg--line-height: 1.75rem;
+    --text-title-lg--font-weight: 550;
+    --text-title: 1rem;
+    --text-title--line-height: 1.5rem;
+    --text-title--font-weight: 600;
+    --text-body-lg: 1rem;
+    --text-body-lg--line-height: 1.5rem;
+    --text-body: 0.875rem;
+    --text-body--line-height: 1.25rem;
+    --text-body-sm: 0.75rem;
+    --text-body-sm--line-height: 1rem;
+    --text-label: 0.875rem;
+    --text-label--line-height: 1.25rem;
+    --text-label--font-weight: 600;
+    --text-label-sm: 0.75rem;
+    --text-label-sm--line-height: 1rem;
+    --text-label-sm--font-weight: 600;
+}
+
+@layer base {
+    html {
+        @apply bg-surface-container text-on-surface;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply font-sans text-body-lg antialiased;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-secondary);
+        outline-offset: 2px;
+    }
+
+    button:not(:disabled),
+    summary {
+        cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after,
+        ::backdrop {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* Hover, focus and press feedback: a tint of the element's own text colour. */
+@utility state-layer {
+    position: relative;
+    isolation: isolate;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: currentColor;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 150ms var(--ease-standard);
+    }
+
+    &:hover::after {
+        opacity: 0.08;
+    }
+
+    &:focus-visible::after,
+    &:active::after {
+        opacity: 0.12;
+    }
+
+    &:disabled::after {
+        opacity: 0;
+    }
+}
+
+/* A white pane on the tinted page background. */
+@utility pane {
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
+    padding: --spacing(5);
+
+    @variant md {
+        padding: --spacing(6);
+    }
+}
+
+/* The door sign: petrol with a green edge. */
+@utility sign {
+    --edge: 0.5rem;
+    background: linear-gradient(to right, var(--color-sign-edge) var(--edge), var(--color-sign) var(--edge));
+    color: var(--color-on-sign);
+    padding-left: var(--edge);
+}
+
+/* Text written in the imprint editor. */
+@utility prose {
+    max-width: 70ch;
+    overflow-wrap: anywhere;
+
+    & :is(h1, h2) {
+        @apply mt-8 mb-2 text-headline-sm first:mt-0;
+    }
+
+    & :is(h3, h4) {
+        @apply mt-6 mb-1 text-title-lg;
+    }
+
+    & p {
+        @apply my-3;
+    }
+
+    & ul {
+        @apply my-3 list-disc pl-6;
+    }
+
+    & ol {
+        @apply my-3 list-decimal pl-6;
+    }
+
+    & a {
+        @apply text-primary underline underline-offset-2;
+    }
+
+    & img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* CKEditor in Material colours */
+.ck.ck-editor {
+    --ck-border-radius: var(--radius-xs);
+    --ck-color-base-background: var(--color-surface-container-low);
+    --ck-color-toolbar-background: var(--color-surface-container-high);
+    --ck-color-toolbar-border: var(--color-outline-variant);
+    --ck-color-base-border: var(--color-outline-variant);
+    --ck-color-text: var(--color-on-surface);
+    --ck-color-button-default-hover-background: var(--color-surface-container-highest);
+    --ck-color-button-on-background: var(--color-secondary-container);
+    --ck-color-button-on-hover-background: var(--color-secondary-container);
+    --ck-color-button-on-color: var(--color-on-secondary-container);
+    --ck-color-dropdown-panel-background: var(--color-surface-container);
+    --ck-color-list-background: var(--color-surface-container);
+    --ck-color-list-button-hover-background: var(--color-surface-container-highest);
+    --ck-color-focus-border: var(--color-primary);
+}
+
+.ck-editor__editable_inline {
+    min-height: 24rem;
+    padding-inline: --spacing(5) !important;
+}
+
+@media print {
+    @page {
+        margin: 10mm;
+    }
+
+    html {
+        background: #fff;
+    }
+}

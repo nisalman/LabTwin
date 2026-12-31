@@ -1,66 +1,96 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LabTwin
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Finds laboratory instruments by their label. Scan the barcode to see the building, room and place an instrument belongs to, and record it when you move it.
 
-## About Laravel
+Built with Laravel 13, Vue 3, Inertia 3, Tailwind CSS 4 and Material 3.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Setup
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Needs PHP 8.3 or newer, Composer and Node 22.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```bash
+composer setup
+```
 
-## Learning Laravel
+```bash
+php artisan migrate:fresh --seed
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+The second command is optional. It **erases the database** and adds sample data with two accounts, `admin@example.org` and `user@example.org`, both with the password `password`.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Start the server and Vite together:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+composer dev
+```
 
-## Laravel Sponsors
+`.env.example` uses SQLite. For MySQL or MariaDB, set the `DB_` values in `.env`.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## Who can do what
 
-### Premium Partners
+| | Guest | User, Manager | Admin |
+|---|---|---|---|
+| Search, view and move instruments, print labels | yes | yes | yes |
+| Add, edit and delete instruments and locations | | yes | yes |
+| Manage users, imprint and backups | | | yes |
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+Give an existing account the admin role:
 
-## Contributing
+```bash
+php artisan user:make-admin name@example.org
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Deploy
 
-## Code of Conduct
+`vendor/`, `node_modules/` and `public/build/` are not in the repository. Build them on the server or in your pipeline:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan route:clear
+```
 
-## Security Vulnerabilities
+```bash
+composer install --no-dev --optimize-autoloader
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+npm ci && npm run build
+```
 
-## License
+```bash
+php artisan migrate --force && php artisan optimize
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+`composer install` has to run before `npm run build`, because the build reads the Laravel routes.
+
+### Upgrading from the Laravel 9 version
+
+1. Back up the database and `public/uploads`.
+2. Check that the server runs PHP 8.3 or newer.
+3. Keep your `.env`. The old one works; `CACHE_DRIVER` is now called `CACHE_STORE`.
+4. Deploy as above. The migrations only add columns.
+5. Make sure at least one account is an admin, see above.
+
+Old addresses such as `/find/12` redirect to the new ones.
+
+## Backups
+
+Admins create and download database backups under Settings. From the command line:
+
+```bash
+php artisan backup:database
+```
+
+Files are saved in `storage/app/backups`. MySQL and MariaDB need `mysqldump` on the server. Photos in `public/uploads` are not included.
+
+## Development
+
+```bash
+composer check
+```
+
+This runs the code style check, static analysis, the tests and the TypeScript check.
+
+- **Pages** are in `resources/js/pages`, one Vue file per page. Material components start with `Md` in `resources/js/components`.
+- **Colours** come from the brand colours in `scripts/material-theme.mjs`. Change them there and run `npm run theme`. Type, shape and motion are in `resources/css/app.css`.
+- **Links to the backend** use functions generated from the routes, for example `show.url(id)` from `@/routes/instruments`.
+- **Icons** are Material Symbols, listed in `resources/js/lib/icons.ts`.
