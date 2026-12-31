@@ -2,67 +2,45 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\DatabaseBackups;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\File;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
+use Inertia\Inertia;
+use Inertia\Response;
+use RuntimeException;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class BackupController extends Controller
 {
+    public function __construct(private readonly DatabaseBackups $backups) {}
 
-    public function index()
+    public function index(): Response
     {
-        // Get all files in the backup directory
-        $backups = File::files(storage_path('app/backups'));
-
-        // Extract the filenames and their last modified time from the SplFileInfo objects
-        $backupFiles = array_map(function ($backup) {
-
-            $filename = $backup->getFilename();
-
-            $backupTime = $backup->getMTime();
-            $formattedBackupTime = date('d/m/Y H:i:s', $backupTime);
-
-            return [
-                'filename' => $filename,
-                'backup_time' => $formattedBackupTime
-            ];
-        }, $backups);
-
-        // Pass the filenames and times to the view
-        return view('Setting.backups.index', compact('backupFiles'));
+        return Inertia::render('settings/Backups', ['backups' => $this->backups->all()]);
     }
 
-
-    // Show a specific backup for download
-    public function show($filename)
+    public function store(): RedirectResponse
     {
-        $path = storage_path('app/backups/' . $filename);
-
-        if (File::exists($path)) {
-            return response()->download($path); // Trigger file download
+        try {
+            $this->toast("Saved {$this->backups->create()}.");
+        } catch (RuntimeException $exception) {
+            report($exception);
+            $this->toast('The backup failed. The reason is in the application log.', 'error');
         }
 
-        return redirect()->route('backups.index')->with('error', 'Backup file not found.');
+        return back();
     }
 
-    // Delete a specific backup
-    public function destroy($filename)
+    public function show(string $backup): BinaryFileResponse
     {
-        $path = storage_path('app/backups/' . $filename);
-
-        if (File::exists($path)) {
-            File::delete($path); // Delete the backup file
-            return redirect()->route('backups.index')->with('success', 'Backup deleted successfully.');
-        }
-
-        return redirect()->route('backups.index')->with('error', 'Backup file not found.');
+        return response()->download($this->backups->path($backup) ?? abort(404));
     }
 
-    // Manual Backup Method
-    public function manualBackup()
+    public function destroy(string $backup): RedirectResponse
     {
-        // Run the backup command
-        Artisan::call('backup:database');
-        return redirect()->back()->with('success', 'Backup completed successfully.');
+        File::delete($this->backups->path($backup) ?? abort(404));
+        $this->toast("{$backup} deleted.");
+
+        return back();
     }
 }

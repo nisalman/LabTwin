@@ -2,74 +2,39 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Building;
-use App\Models\Place;
+use App\Http\Requests\RoomRequest;
 use App\Models\Room;
-use Illuminate\Http\Request;
-use function PHPUnit\Framework\isEmpty;
-use function PHPUnit\Framework\isFalse;
+use Illuminate\Http\RedirectResponse;
 
 class RoomController extends Controller
 {
-    public function index()
+    public function store(RoomRequest $request): RedirectResponse
     {
-        $rooms=Room::all();
-        return view('Rooms.index', compact('rooms'));
-    }
-    public function create()
-    {
-        $rooms=Room::all();
-        $buildings=Building::all();
-        return view('Rooms.add', compact('rooms', 'buildings'));
+        $room = Room::create($request->validated());
+        $this->toast("{$room->name} added.");
+
+        return to_route('locations');
     }
 
-    public function store(Request $request)
+    public function update(RoomRequest $request, Room $room): RedirectResponse
     {
+        $room->update($request->validated());
+        $this->toast('Changes saved.');
 
-        //return $request;
-
-        $validatedData = $request->validate([
-            'name' => 'required',
-            'building_id' => 'required|numeric|min:0|not_in:0',
-        ], [
-            'name.required' => 'Name field is required.',
-            'building_id.required' => 'Building is required',
-        ]);
-        $room = new Room;
-        $room->name=$validatedData['name'];
-        $room->building_id=$validatedData['building_id'];
-        $room->save();
-        toastr()->success('Data successfully Added', 'Success', ['positionClass' => 'toast-bottom-right']);
-        return redirect()->route('room.list');
+        return to_route('locations');
     }
 
-    public function edit($id)
+    public function destroy(Room $room): RedirectResponse
     {
-        $room=Room::find($id);
-         $buildings=Building::all();
-        return view('Rooms.edit', compact('room', 'buildings'));
-    }
+        if ($room->places()->exists()) {
+            $this->toast("{$room->name} still has places. Move or delete them first.", 'error');
 
-    public function Update(Request $request, $id)
-    {
-        Room::where('id',$id)->update([
-            'name'=>$request->name,
-            'building_id'=>$request->building_id,
-        ]);
-        toastr()->success('Data successfully updated', 'Success', ['positionClass' => 'toast-bottom-right']);
-        return redirect()->route('room.list');
-    }
-    public function delete($id)
-    {
-         $place = Place::where('room_id', $id)->get();
+            return to_route('locations');
+        }
 
-         if ($place->isEmpty()) {
-            Room::where('id', $id)->delete();
-             toastr()->success('Room successfully deleted', 'Success', ['positionClass' => 'toast-bottom-right']);
-             return redirect()->back();
-        }else{
-             toastr()->warning('This Room contains places, You need to delete corresponding places first!', 'Warning', ['positionClass' => 'toast-bottom-right']);
-             return redirect()->back();
-         }
+        $room->delete();
+        $this->toast("{$room->name} deleted.");
+
+        return to_route('locations');
     }
 }

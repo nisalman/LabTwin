@@ -1,68 +1,30 @@
 <?php return array (
-  'backpack/crud' => 
+  'inertiajs/inertia-laravel' => 
   array (
     'providers' => 
     array (
-      0 => 'Backpack\\CRUD\\BackpackServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'CRUD' => 'Backpack\\CRUD\\app\\Library\\CrudPanel\\CrudPanelFacade',
-      'Widget' => 'Backpack\\CRUD\\app\\Library\\Widget',
+      0 => 'Inertia\\ServiceProvider',
     ),
   ),
-  'backpack/generators' => 
+  'laravel/fortify' => 
   array (
     'providers' => 
     array (
-      0 => 'Backpack\\Generators\\GeneratorsServiceProvider',
+      0 => 'Laravel\\Fortify\\FortifyServiceProvider',
     ),
   ),
-  'creativeorange/gravatar' => 
+  'laravel/pail' => 
   array (
     'providers' => 
     array (
-      0 => 'Creativeorange\\Gravatar\\GravatarServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Gravatar' => 'Creativeorange\\Gravatar\\Facades\\Gravatar',
+      0 => 'Laravel\\Pail\\PailServiceProvider',
     ),
   ),
-  'digitallyhappy/assets' => 
+  'laravel/passkeys' => 
   array (
     'providers' => 
     array (
-      0 => 'DigitallyHappy\\Assets\\AssetsServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Assets' => 'DigitallyHappy\\Assets\\Facades\\Assets',
-    ),
-  ),
-  'encore/laravel-admin' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Encore\\Admin\\AdminServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Admin' => 'Encore\\Admin\\Facades\\Admin',
-    ),
-  ),
-  'jxlwqq/quill' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Jxlwqq\\Quill\\QuillServiceProvider',
-    ),
-  ),
-  'laravel/sail' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Laravel\\Sail\\SailServiceProvider',
+      0 => 'Laravel\\Passkeys\\PasskeysServiceProvider',
     ),
   ),
   'laravel/sanctum' => 
@@ -79,34 +41,23 @@
       0 => 'Laravel\\Tinker\\TinkerServiceProvider',
     ),
   ),
-  'laravel/ui' => 
+  'laravel/wayfinder' => 
   array (
     'providers' => 
     array (
-      0 => 'Laravel\\Ui\\UiServiceProvider',
-    ),
-  ),
-  'livewire/livewire' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Livewire\\LivewireServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Livewire' => 'Livewire\\Livewire',
+      0 => 'Laravel\\Wayfinder\\WayfinderServiceProvider',
     ),
   ),
   'milon/barcode' => 
   array (
-    'providers' => 
-    array (
-      0 => 'Milon\\Barcode\\BarcodeServiceProvider',
-    ),
     'aliases' => 
     array (
       'DNS1D' => 'Milon\\Barcode\\Facades\\DNS1DFacade',
       'DNS2D' => 'Milon\\Barcode\\Facades\\DNS2DFacade',
+    ),
+    'providers' => 
+    array (
+      0 => 'Milon\\Barcode\\BarcodeServiceProvider',
     ),
   ),
   'nesbot/carbon' => 
@@ -128,61 +79,6 @@
     'providers' => 
     array (
       0 => 'Termwind\\Laravel\\TermwindServiceProvider',
-    ),
-  ),
-  'php-flasher/flasher-laravel' => 
-  array (
-    'aliases' => 
-    array (
-      'Flasher' => 'Flasher\\Laravel\\Facade\\Flasher',
-    ),
-    'providers' => 
-    array (
-      0 => 'Flasher\\Laravel\\FlasherServiceProvider',
-    ),
-  ),
-  'prologue/alerts' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Prologue\\Alerts\\AlertsServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Alert' => 'Prologue\\Alerts\\Facades\\Alert',
-    ),
-  ),
-  'rawilk/laravel-printing' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Rawilk\\Printing\\PrintingServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Printing' => 'Rawilk\\Printing\\Facades\\Printing',
-    ),
-  ),
-  'spatie/laravel-ignition' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Spatie\\LaravelIgnition\\IgnitionServiceProvider',
-    ),
-    'aliases' => 
-    array (
-      'Flare' => 'Spatie\\LaravelIgnition\\Facades\\Flare',
-    ),
-  ),
-  'yoeunes/toastr' => 
-  array (
-    'aliases' => 
-    array (
-      'Toastr' => 'Yoeunes\\Toastr\\Facades\\Toastr',
-    ),
-    'providers' => 
-    array (
-      0 => 'Yoeunes\\Toastr\\ToastrServiceProvider',
     ),
   ),
 );

@@ -2,15 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Relate extends Model
 {
-    use HasFactory;
-
-    public function instruments()
+    /** @return BelongsToMany<Instrument, $this> */
+    public function instruments(): BelongsToMany
     {
-        return $this->belongsToMany(Instrument::class, 'instrument_properties');
+        return $this->belongsToMany(Instrument::class, 'instrument_relates');
     }
 }

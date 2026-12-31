@@ -22,8 +22,6 @@ return new class extends Migration
             $table->foreign('relate_id')->references('id')->on('relates')->onDelete('cascade');
             $table->timestamps();
 
-
-
         });
     }
 
