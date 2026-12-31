@@ -1,5 +1,7 @@
 <script setup lang="ts">
-defineProps<{ photo: string | null; initials: string }>();
+import { accentOf } from '@/lib/accent';
+
+defineProps<{ photo: string | null; initials: string; userId: number }>();
 </script>
 
 <template>
@@ -7,7 +9,8 @@ defineProps<{ photo: string | null; initials: string }>();
     <span
         v-else
         aria-hidden="true"
-        class="grid size-10 shrink-0 place-items-center rounded-[1.25rem] bg-tertiary-container text-label text-on-tertiary-container"
+        :data-accent="accentOf(userId)"
+        class="grid size-10 shrink-0 place-items-center rounded-[1.25rem] bg-accent-container text-label text-on-accent-container"
     >
         {{ initials }}
     </span>

@@ -15,3 +15,7 @@ export const locationLine = (location?: Location | null) =>
     location
         ? [location.building?.name, location.room?.name, location.place.name].filter(Boolean).join(', ')
         : 'No location recorded';
+
+/** The location without its building, for use next to a BuildingChip. */
+export const roomLine = (location?: Location | null) =>
+    location ? [location.room?.name, location.place.name].filter(Boolean).join(', ') : 'No location recorded';

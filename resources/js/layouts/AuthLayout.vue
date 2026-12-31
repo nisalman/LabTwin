@@ -9,16 +9,16 @@ import logo from '../../images/fraunhofer-ikts.png';
 
 <template>
     <div class="grid min-h-dvh gap-3 p-3 max-md:grid-rows-[auto_1fr] md:grid-cols-2">
-        <div class="sign rounded-xl [--edge:1rem]">
+        <div class="sign-stripes rounded-xl text-white">
             <div class="flex h-full flex-col justify-between gap-8 p-6 md:p-10">
                 <Link href="/" class="self-start rounded-sm" aria-label="LabTwin home"><BrandMark on-sign /></Link>
                 <div class="max-md:hidden">
                     <p class="max-w-[14ch] text-display text-balance">Every instrument has a place</p>
-                    <p class="mt-4 max-w-[36ch] text-body-lg text-on-sign-variant">
+                    <p class="mt-4 max-w-[30ch] text-body-lg">
                         Scan a label to see which building, room and shelf it belongs to, and record when you move it.
                     </p>
                 </div>
-                <div class="flex flex-wrap items-center justify-between gap-4 max-md:hidden">
+                <div class="flex flex-wrap items-center gap-6 max-md:hidden">
                     <img :src="logo" alt="Fraunhofer IKTS" class="h-12 rounded-sm bg-white p-2" />
                     <Link :href="imprint.url()" class="text-body underline underline-offset-2">Imprint</Link>
                 </div>

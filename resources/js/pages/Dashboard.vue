@@ -5,6 +5,7 @@ import EmptyState from '@/components/EmptyState.vue';
 import InstrumentPhoto from '@/components/InstrumentPhoto.vue';
 import MdButton from '@/components/MdButton.vue';
 import PageHeader from '@/components/PageHeader.vue';
+import { accentOf } from '@/lib/accent';
 import { formatDate, locationLine, plural } from '@/lib/format';
 import { locations } from '@/routes';
 import { create, index, show } from '@/routes/instruments';
@@ -23,26 +24,35 @@ const total = computed(() => props.buildings.reduce((count, building) => count +
                 <MdButton icon="add" :href="create.url()">Add instrument</MdButton>
             </PageHeader>
 
-            <!-- The directory board from a building's lobby -->
-            <div v-if="buildings.length" class="sign rounded-lg">
-                <p class="px-6 pt-5 text-body-lg text-on-sign-variant">
+            <template v-if="buildings.length">
+                <p class="-mt-3 mb-5 text-body-lg text-on-surface-variant">
                     {{ plural(total, 'instrument') }} in {{ plural(buildings.length, 'building') }}
                 </p>
-                <div v-for="building in buildings" :key="building.id" class="px-3 pt-4 pb-2 last:pb-4">
-                    <h2 class="flex justify-between gap-4 border-b border-on-sign/25 px-3 pb-2 text-title-lg">
-                        {{ building.name }}<span class="tabular-nums">{{ sum(building) }}</span>
-                    </h2>
-                    <Link
-                        v-for="room in building.rooms"
-                        :key="room.id"
-                        :href="index.url({ query: { q: room.name } })"
-                        class="state-layer mt-1 flex min-h-11 items-center justify-between gap-4 rounded-sm px-3 text-body-lg focus-visible:outline-on-sign"
+                <!-- One sign per building, in the colour it has on every page -->
+                <div class="grid items-start gap-3 sm:grid-cols-2">
+                    <section
+                        v-for="building in buildings"
+                        :key="building.id"
+                        :data-accent="accentOf(building.id)"
+                        class="sign rounded-lg"
                     >
-                        {{ room.name }}<span class="text-on-sign-variant tabular-nums">{{ room.instruments_count }}</span>
-                    </Link>
-                    <p v-if="!building.rooms.length" class="px-3 py-2 text-body text-on-sign-variant">No rooms yet</p>
+                        <div class="p-3">
+                            <h2 class="flex justify-between gap-4 border-b border-white/40 px-3 pt-2 pb-3 text-title-lg">
+                                {{ building.name }}<span class="tabular-nums">{{ sum(building) }}</span>
+                            </h2>
+                            <Link
+                                v-for="room in building.rooms"
+                                :key="room.id"
+                                :href="index.url({ query: { q: room.name } })"
+                                class="state-layer mt-1 flex min-h-11 items-center justify-between gap-4 rounded-sm px-3 text-body-lg focus-visible:outline-white"
+                            >
+                                {{ room.name }}<span class="tabular-nums">{{ room.instruments_count }}</span>
+                            </Link>
+                            <p v-if="!building.rooms.length" class="px-3 py-2 text-body">No rooms yet</p>
+                        </div>
+                    </section>
                 </div>
-            </div>
+            </template>
             <EmptyState v-else icon="building" title="Start with a building">
                 Instruments belong to a place in a room. Add your buildings, rooms and places first.
                 <MdButton :href="locations.url()">Go to locations</MdButton>
@@ -58,7 +68,7 @@ const total = computed(() => props.buildings.reduce((count, building) => count +
                             :href="show.url(instrument.id)"
                             class="state-layer flex min-h-16 items-center gap-4 rounded-md px-3 py-2"
                         >
-                            <InstrumentPhoto :photo="instrument.photo" class="size-12 rounded-sm" />
+                            <InstrumentPhoto :photo="instrument.photo" :building-id="instrument.location?.building?.id" class="size-12 rounded-sm" />
                             <span class="min-w-0">
                                 <span class="block truncate text-title">{{ instrument.name }}</span>
                                 <span class="block truncate text-body text-on-surface-variant">

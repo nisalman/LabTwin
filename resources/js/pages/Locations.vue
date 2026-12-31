@@ -9,6 +9,7 @@ import MdIconButton from '@/components/MdIconButton.vue';
 import MdSelect from '@/components/MdSelect.vue';
 import MdTextField from '@/components/MdTextField.vue';
 import PageHeader from '@/components/PageHeader.vue';
+import { accentOf } from '@/lib/accent';
 import { plural } from '@/lib/format';
 import * as buildingRoutes from '@/routes/buildings';
 import { index as instruments } from '@/routes/instruments';
@@ -77,7 +78,8 @@ const askDelete = (kind: Kind, item: NamedItem) =>
             <section
                 v-for="building in buildings"
                 :key="building.id"
-                class="pane"
+                class="pane pane-accent"
+                :data-accent="accentOf(building.id)"
                 :aria-labelledby="`building-${building.id}`"
             >
                 <header class="flex flex-wrap items-center gap-1">
@@ -90,7 +92,7 @@ const askDelete = (kind: Kind, item: NamedItem) =>
                 <p v-if="!building.rooms.length" class="mt-2 text-body text-on-surface-variant">No rooms yet.</p>
 
                 <div class="mt-4 grid items-start gap-3 lg:grid-cols-2">
-                    <article v-for="room in building.rooms" :key="room.id" class="rounded-lg bg-surface-container-low p-4">
+                    <article v-for="room in building.rooms" :key="room.id" class="rounded-lg bg-accent-container/60 p-4">
                         <header class="flex items-center gap-1">
                             <div class="mr-auto min-w-0">
                                 <h3 class="text-title wrap-anywhere">{{ room.name }}</h3>

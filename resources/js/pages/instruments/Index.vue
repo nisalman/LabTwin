@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
+import BuildingChip from '@/components/BuildingChip.vue';
 import EmptyState from '@/components/EmptyState.vue';
 import InstrumentPhoto from '@/components/InstrumentPhoto.vue';
 import MdButton from '@/components/MdButton.vue';
 import MdIcon from '@/components/MdIcon.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import SearchBar from '@/components/SearchBar.vue';
-import { locationLine, plural } from '@/lib/format';
+import { locationLine, plural, roomLine } from '@/lib/format';
 import { create, index, show } from '@/routes/instruments';
 import type { Instrument, Paginated } from '@/types';
 
@@ -49,7 +50,7 @@ const signedIn = Boolean(usePage().props.auth.user);
                         :href="show.url(instrument.id)"
                         class="state-layer grid grid-cols-[auto_1fr_auto] items-center gap-x-4 rounded-md px-3 py-2 md:grid-cols-[auto_5fr_3fr_6fr_auto]"
                     >
-                        <InstrumentPhoto :photo="instrument.photo" class="size-14 rounded-sm" />
+                        <InstrumentPhoto :photo="instrument.photo" :building-id="instrument.location?.building?.id" class="size-14 rounded-sm" />
                         <span class="min-w-0">
                             <span class="block truncate text-title">{{ instrument.name }}</span>
                             <span class="block truncate text-body text-on-surface-variant md:hidden">
@@ -60,8 +61,9 @@ const signedIn = Boolean(usePage().props.auth.user);
                             </span>
                         </span>
                         <span class="truncate text-body tabular-nums max-md:hidden">{{ instrument.code }}</span>
-                        <span class="truncate text-body text-on-surface-variant max-md:hidden">
-                            {{ locationLine(instrument.location) }}
+                        <span class="flex min-w-0 items-center gap-3 text-body text-on-surface-variant max-md:hidden">
+                            <BuildingChip v-if="instrument.location?.building" :building="instrument.location.building" />
+                            <span class="truncate">{{ roomLine(instrument.location) }}</span>
                         </span>
                         <MdIcon name="next" class="text-on-surface-variant" />
                     </Link>
