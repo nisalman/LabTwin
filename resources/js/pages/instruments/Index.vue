@@ -3,11 +3,10 @@ import { Link, usePage } from '@inertiajs/vue3';
 import BuildingChip from '@/components/BuildingChip.vue';
 import EmptyState from '@/components/EmptyState.vue';
 import InstrumentPhoto from '@/components/InstrumentPhoto.vue';
-import MdButton from '@/components/MdButton.vue';
-import MdIcon from '@/components/MdIcon.vue';
+import UiButton from '@/components/UiButton.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import SearchBar from '@/components/SearchBar.vue';
-import { locationLine, plural, roomLine } from '@/lib/format';
+import { formatDate, locationLine, plural, roomLine } from '@/lib/format';
 import { create, index, show } from '@/routes/instruments';
 import type { Instrument, Paginated } from '@/types';
 
@@ -17,12 +16,17 @@ const signedIn = Boolean(usePage().props.auth.user);
 </script>
 
 <template>
-    <section class="pane min-h-[calc(100dvh-5rem)]">
-        <PageHeader :title="signedIn ? 'Instruments' : 'Find an instrument'">
-            <MdButton v-if="signedIn" icon="add" :href="create.url()">Add instrument</MdButton>
-        </PageHeader>
+    <PageHeader :title="signedIn ? 'Instruments' : 'Find an instrument'">
+        <UiButton v-if="signedIn" icon="add" :href="create.url()">Add instrument</UiButton>
+    </PageHeader>
 
-        <SearchBar live :term="term" class="max-w-3xl" />
+    <section class="card">
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <SearchBar live :term="term" class="w-full max-w-xl" />
+            <p v-if="instruments?.data.length" class="text-body-lg text-muted" role="status">
+                {{ plural(instruments.meta.total, 'instrument') }}
+            </p>
+        </div>
 
         <EmptyState v-if="!instruments" icon="barcode" title="Scan the label, or type what you know">
             <p>A name, code, inventory number, room or building is enough. Scanning opens the instrument directly.</p>
@@ -35,48 +39,64 @@ const signedIn = Boolean(usePage().props.auth.user);
         >
             <template v-if="term">
                 <p>Check the spelling, or try part of the name, the code or the room.</p>
-                <MdButton v-if="signedIn" variant="tonal" :href="index.url()">Show all instruments</MdButton>
+                <UiButton v-if="signedIn" variant="outlined" :href="index.url()">Show all instruments</UiButton>
             </template>
             <p v-else>Add the first one, then print a label for it.</p>
         </EmptyState>
 
         <template v-else>
-            <p class="mt-6 mb-2 text-body text-on-surface-variant" role="status">
-                {{ plural(instruments.meta.total, 'instrument') }}
-            </p>
-            <ul class="-mx-3">
-                <li v-for="instrument in instruments.data" :key="instrument.id">
-                    <Link
-                        :href="show.url(instrument.id)"
-                        class="state-layer grid grid-cols-[auto_1fr_auto] items-center gap-x-4 rounded-md px-3 py-2 md:grid-cols-[auto_5fr_3fr_6fr_auto]"
-                    >
-                        <InstrumentPhoto :photo="instrument.photo" :building-id="instrument.location?.building?.id" class="size-14 rounded-sm" />
-                        <span class="min-w-0">
-                            <span class="block truncate text-title">{{ instrument.name }}</span>
-                            <span class="block truncate text-body text-on-surface-variant md:hidden">
-                                {{ instrument.code }}
-                            </span>
-                            <span class="block truncate text-body text-on-surface-variant md:hidden">
-                                {{ locationLine(instrument.location) }}
-                            </span>
-                        </span>
-                        <span class="truncate text-body tabular-nums max-md:hidden">{{ instrument.code }}</span>
-                        <span class="flex min-w-0 items-center gap-3 text-body text-on-surface-variant max-md:hidden">
+            <table class="data-table mt-2">
+                <thead class="max-md:sr-only">
+                    <tr>
+                        <th class="max-md:hidden">Code</th>
+                        <th>Instrument</th>
+                        <th class="max-xl:hidden">Inventory number</th>
+                        <th class="max-md:hidden">Building</th>
+                        <th class="max-md:hidden">Room and place</th>
+                        <th class="max-lg:hidden">Calibrated</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="instrument in instruments.data" :key="instrument.id">
+                        <td class="whitespace-nowrap text-muted max-md:hidden">{{ instrument.code }}</td>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <InstrumentPhoto
+                                    :photo="instrument.photo"
+                                    :building-id="instrument.location?.building?.id"
+                                    class="size-9 max-md:size-12"
+                                />
+                                <div class="min-w-0">
+                                    <Link :href="show.url(instrument.id)" class="row-link">{{ instrument.name }}</Link>
+                                    <p class="text-body text-muted md:hidden">{{ instrument.code }}</p>
+                                    <p class="text-body text-muted md:hidden">{{ locationLine(instrument.location) }}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-muted max-xl:hidden">{{ instrument.inventory_number }}</td>
+                        <td class="max-md:hidden">
                             <BuildingChip v-if="instrument.location?.building" :building="instrument.location.building" />
-                            <span class="truncate">{{ roomLine(instrument.location) }}</span>
-                        </span>
-                        <MdIcon name="next" class="text-on-surface-variant" />
-                    </Link>
-                </li>
-            </ul>
-            <nav v-if="instruments.meta.last_page > 1" aria-label="Pages" class="mt-6 flex items-center gap-3">
-                <MdButton v-if="instruments.links.prev" variant="tonal" icon="prev" :href="instruments.links.prev">
-                    Previous
-                </MdButton>
-                <span class="text-body text-on-surface-variant">
-                    Page {{ instruments.meta.current_page }} of {{ instruments.meta.last_page }}
+                        </td>
+                        <td class="text-muted max-md:hidden">{{ roomLine(instrument.location) }}</td>
+                        <td class="whitespace-nowrap text-muted max-lg:hidden">{{ formatDate(instrument.calibration_date) }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <nav
+                v-if="instruments.meta.last_page > 1"
+                aria-label="Pages"
+                class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4"
+            >
+                <span class="text-body-lg text-muted">
+                    Showing {{ instruments.meta.from }} to {{ instruments.meta.to }}, page {{ instruments.meta.current_page }} of
+                    {{ instruments.meta.last_page }}
                 </span>
-                <MdButton v-if="instruments.links.next" variant="tonal" :href="instruments.links.next">Next</MdButton>
+                <span class="flex gap-2">
+                    <UiButton v-if="instruments.links.prev" variant="outlined" icon="prev" :href="instruments.links.prev">
+                        Previous
+                    </UiButton>
+                    <UiButton v-if="instruments.links.next" variant="outlined" :href="instruments.links.next">Next</UiButton>
+                </span>
             </nav>
         </template>
     </section>

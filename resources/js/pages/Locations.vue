@@ -3,11 +3,13 @@ import { Link, useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import ConfirmDelete, { type DeleteTarget } from '@/components/ConfirmDelete.vue';
 import EmptyState from '@/components/EmptyState.vue';
-import MdButton from '@/components/MdButton.vue';
-import MdDialog from '@/components/MdDialog.vue';
-import MdIconButton from '@/components/MdIconButton.vue';
-import MdSelect from '@/components/MdSelect.vue';
-import MdTextField from '@/components/MdTextField.vue';
+import UiBadge from '@/components/UiBadge.vue';
+import UiButton from '@/components/UiButton.vue';
+import UiDialog from '@/components/UiDialog.vue';
+import UiIcon from '@/components/UiIcon.vue';
+import UiIconButton from '@/components/UiIconButton.vue';
+import UiSelect from '@/components/UiSelect.vue';
+import UiTextField from '@/components/UiTextField.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import { accentOf } from '@/lib/accent';
 import { plural } from '@/lib/format';
@@ -65,10 +67,10 @@ const askDelete = (kind: Kind, item: NamedItem) =>
 
 <template>
     <div>
-        <PageHeader title="Locations" class="mb-3! px-5 md:px-6 md:py-1">
-            <MdButton icon="add" @click="openDialog('building', null)">Add building</MdButton>
+        <PageHeader title="Locations">
+            <UiButton icon="add" @click="openDialog('building', null)">Add building</UiButton>
         </PageHeader>
-        <section v-if="!buildings.length" class="pane">
+        <section v-if="!buildings.length" class="card">
             <EmptyState icon="building" title="No buildings yet">
                 Add a building, then its rooms, then the shelves, cabinets or benches where instruments are kept.
             </EmptyState>
@@ -78,63 +80,68 @@ const askDelete = (kind: Kind, item: NamedItem) =>
             <section
                 v-for="building in buildings"
                 :key="building.id"
-                class="pane pane-accent"
+                class="card"
                 :data-accent="accentOf(building.id)"
                 :aria-labelledby="`building-${building.id}`"
             >
-                <header class="flex flex-wrap items-center gap-1">
-                    <h2 :id="`building-${building.id}`" class="mr-auto text-headline-sm wrap-anywhere">{{ building.name }}</h2>
-                    <MdButton variant="text" icon="add" @click="openDialog('room', null, building.id)">Add room</MdButton>
-                    <MdIconButton icon="edit" :label="`Edit ${building.name}`" @click="openDialog('building', building)" />
-                    <MdIconButton icon="delete" :label="`Delete ${building.name}`" @click="askDelete('building', building)" />
+                <header class="flex flex-wrap items-center gap-2">
+                    <span class="grid size-9 shrink-0 place-items-center rounded-md bg-accent text-white">
+                        <UiIcon name="building" size="1.125rem" />
+                    </span>
+                    <h2 :id="`building-${building.id}`" class="mr-auto ml-1 text-title-lg wrap-anywhere">{{ building.name }}</h2>
+                    <div class="flex gap-2">
+                        <UiButton variant="outlined" icon="add" @click="openDialog('room', null, building.id)">Add room</UiButton>
+                        <UiIconButton outlined icon="edit" :label="`Edit ${building.name}`" @click="openDialog('building', building)" />
+                        <UiIconButton outlined icon="delete" :label="`Delete ${building.name}`" @click="askDelete('building', building)" />
+                    </div>
                 </header>
 
-                <p v-if="!building.rooms.length" class="mt-2 text-body text-on-surface-variant">No rooms yet.</p>
+                <p v-if="!building.rooms.length" class="mt-4 text-body-lg text-muted">No rooms yet.</p>
 
-                <div class="mt-4 grid items-start gap-3 lg:grid-cols-2">
-                    <article v-for="room in building.rooms" :key="room.id" class="rounded-lg bg-accent-container/60 p-4">
-                        <header class="flex items-center gap-1">
+                <div v-else class="mt-4 grid items-start gap-3 md:grid-cols-2 xl:grid-cols-3">
+                    <article v-for="room in building.rooms" :key="room.id" class="rounded-md border border-line">
+                        <header class="flex items-center gap-1 rounded-t-md bg-accent-soft p-3">
                             <div class="mr-auto min-w-0">
                                 <h3 class="text-title wrap-anywhere">{{ room.name }}</h3>
                                 <Link
                                     :href="instruments.url({ query: { q: room.name } })"
-                                    class="text-body text-on-surface-variant underline underline-offset-2"
+                                    class="text-body text-ink underline underline-offset-2"
                                 >
                                     {{ plural(room.instruments_count ?? 0, 'instrument') }}
                                 </Link>
                             </div>
-                            <MdIconButton icon="edit" :label="`Edit ${room.name}`" @click="openDialog('room', room, building.id)" />
-                            <MdIconButton icon="delete" :label="`Delete ${room.name}`" @click="askDelete('room', room)" />
+                            <UiIconButton icon="edit" :label="`Edit ${room.name}`" @click="openDialog('room', room, building.id)" />
+                            <UiIconButton icon="delete" :label="`Delete ${room.name}`" @click="askDelete('room', room)" />
                         </header>
-                        <ul class="mt-3 border-t border-outline-variant pt-1">
+                        <ul class="divide-y divide-line px-3">
                             <li v-for="place in room.places" :key="place.id" class="flex min-h-11 items-center gap-1">
                                 <span class="mr-auto min-w-0 text-body-lg wrap-anywhere">{{ place.name }}</span>
-                                <span class="px-2 text-body text-on-surface-variant tabular-nums">
+                                <UiBadge class="tabular-nums">
                                     <span class="sr-only">Instruments: </span>{{ place.instruments_count }}
-                                </span>
-                                <MdIconButton icon="edit" :label="`Edit ${place.name}`" @click="openDialog('place', place, room.id)" />
-                                <MdIconButton icon="delete" :label="`Delete ${place.name}`" @click="askDelete('place', place)" />
+                                </UiBadge>
+                                <UiIconButton icon="edit" :label="`Edit ${place.name}`" @click="openDialog('place', place, room.id)" />
+                                <UiIconButton icon="delete" :label="`Delete ${place.name}`" @click="askDelete('place', place)" />
                             </li>
                         </ul>
-                        <MdButton variant="text" icon="add" class="-ml-2" @click="openDialog('place', null, room.id)">
-                            Add place
-                        </MdButton>
+                        <div class="p-1.5" :class="room.places.length > 0 && 'border-t border-line'">
+                            <UiButton variant="text" icon="add" @click="openDialog('place', null, room.id)">Add place</UiButton>
+                        </div>
                     </article>
                 </div>
             </section>
         </div>
 
-        <MdDialog v-model:open="dialogOpen" :title="`${editing.id === null ? 'Add' : 'Edit'} ${editing.kind}`">
+        <UiDialog v-model:open="dialogOpen" :title="`${editing.id === null ? 'Add' : 'Edit'} ${editing.kind}`">
             <form class="grid gap-4" novalidate @submit.prevent="submit">
-                <MdTextField v-model="form.name" label="Name" autofocus :error="form.errors.name" />
-                <MdSelect
+                <UiTextField v-model="form.name" label="Name" autofocus :error="form.errors.name" />
+                <UiSelect
                     v-if="parentKey[editing.kind] === 'building_id'"
                     v-model="form.building_id"
                     label="Building"
                     :options="buildings"
                     :error="form.errors.building_id"
                 />
-                <MdSelect
+                <UiSelect
                     v-if="parentKey[editing.kind] === 'room_id'"
                     v-model="form.room_id"
                     label="Room"
@@ -142,13 +149,13 @@ const askDelete = (kind: Kind, item: NamedItem) =>
                     :error="form.errors.room_id"
                 />
                 <div class="mt-2 flex justify-end gap-2">
-                    <MdButton variant="text" @click="dialogOpen = false">Cancel</MdButton>
-                    <MdButton type="submit" :disabled="form.processing">
+                    <UiButton variant="outlined" @click="dialogOpen = false">Cancel</UiButton>
+                    <UiButton type="submit" :disabled="form.processing">
                         {{ editing.id === null ? `Add ${editing.kind}` : 'Save changes' }}
-                    </MdButton>
+                    </UiButton>
                 </div>
             </form>
-        </MdDialog>
+        </UiDialog>
 
         <ConfirmDelete v-model="deleting" />
     </div>

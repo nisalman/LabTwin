@@ -1,13 +1,12 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/commissioner/wght.css';
-@import './material-theme.css';
+@import '@fontsource-variable/geist/wght.css';
+@import './theme.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Material 3 as Tailwind tokens. Only these names exist: Tailwind's own
- * colours, radii and shadows are switched off so that nothing drifts away
- * from the design system.
+ * Only the names below exist. Tailwind's own colours, radii and shadows are
+ * switched off, so that every page uses the same set.
  */
 @theme inline {
     --color-*: initial;
@@ -16,112 +15,81 @@
     --color-white: #fff;
     --color-black: #000;
 
-    --color-primary: var(--md-sys-color-primary);
-    --color-on-primary: var(--md-sys-color-on-primary);
-    --color-primary-container: var(--md-sys-color-primary-container);
-    --color-on-primary-container: var(--md-sys-color-on-primary-container);
-    --color-secondary: var(--md-sys-color-secondary);
-    --color-on-secondary: var(--md-sys-color-on-secondary);
-    --color-secondary-container: var(--md-sys-color-secondary-container);
-    --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
-    --color-tertiary: var(--md-sys-color-tertiary);
-    --color-on-tertiary: var(--md-sys-color-on-tertiary);
-    --color-tertiary-container: var(--md-sys-color-tertiary-container);
-    --color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
-    --color-error: var(--md-sys-color-error);
-    --color-on-error: var(--md-sys-color-on-error);
-    --color-error-container: var(--md-sys-color-error-container);
-    --color-on-error-container: var(--md-sys-color-on-error-container);
-    --color-surface: var(--md-sys-color-surface);
-    --color-on-surface: var(--md-sys-color-on-surface);
-    --color-on-surface-variant: var(--md-sys-color-on-surface-variant);
-    --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
-    --color-surface-container-low: var(--md-sys-color-surface-container-low);
-    --color-surface-container: var(--md-sys-color-surface-container);
-    --color-surface-container-high: var(--md-sys-color-surface-container-high);
-    --color-surface-container-highest: var(--md-sys-color-surface-container-highest);
-    --color-inverse-surface: var(--md-sys-color-inverse-surface);
-    --color-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
-    --color-inverse-primary: var(--md-sys-color-inverse-primary);
-    --color-outline: var(--md-sys-color-outline);
-    --color-outline-variant: var(--md-sys-color-outline-variant);
-    --color-scrim: var(--md-sys-color-scrim);
+    --color-page: var(--page);
+    --color-card: var(--card);
+    --color-subtle: var(--subtle);
+    --color-line: var(--line);
+    --color-field: var(--field);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-solid: var(--solid);
+    --color-on-solid: var(--on-solid);
+    --color-brand: var(--brand);
+    --color-success-soft: var(--success-soft);
+    --color-success-ink: var(--success-ink);
+    --color-danger: var(--danger);
+    --color-danger-soft: var(--danger-soft);
+    --color-warning-soft: var(--warning-soft);
+    --color-warning-ink: var(--warning-ink);
+    --color-info-soft: var(--info-soft);
+    --color-info-ink: var(--info-ink);
 
-    --color-brand: #2457f5;
-
-    /* Set by the nearest data-accent attribute, see material-theme.css */
+    /* Set by the nearest data-accent attribute */
     --color-accent: var(--accent);
-    --color-accent-edge: var(--accent-edge);
-    --color-accent-container: var(--accent-container);
-    --color-on-accent-container: var(--on-accent-container);
+    --color-accent-soft: var(--accent-soft);
+    --color-accent-ink: var(--accent-ink);
 
-    --font-sans: 'Commissioner Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme {
-    /* Shape */
     --radius-*: initial;
-    --radius-xs: 0.25rem;
-    --radius-sm: 0.5rem;
-    --radius-md: 0.75rem;
-    --radius-lg: 1rem;
-    --radius-xl: 1.75rem;
-    --radius-2xl: 2rem;
+    --radius-sm: 0.25rem;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
 
-    /* Elevation */
     --shadow-*: initial;
-    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
-    --shadow-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
-    --shadow-3: 0 1px 3px rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
+    --shadow-bar: 0 1px 4px rgb(0 0 0 / 0.06);
+    --shadow-float: 0 4px 12px rgb(0 0 0 / 0.1), 0 16px 40px rgb(0 0 0 / 0.14);
 
-    /* Motion */
-    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-    --ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
-    --ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
 
-    /* Window size classes: medium, expanded, large */
     --breakpoint-*: initial;
     --breakpoint-sm: 37.5rem;
-    --breakpoint-md: 52.5rem;
-    --breakpoint-lg: 75rem;
+    --breakpoint-md: 48rem;
+    --breakpoint-lg: 62rem;
+    --breakpoint-xl: 80rem;
 
-    /* Type scale */
     --text-*: initial;
-    --text-display: 2.8125rem;
-    --text-display--line-height: 3.25rem;
-    --text-display--letter-spacing: -0.02em;
-    --text-display--font-weight: 600;
-    --text-headline: 2rem;
-    --text-headline--line-height: 2.5rem;
-    --text-headline--letter-spacing: -0.015em;
-    --text-headline--font-weight: 600;
-    --text-headline-sm: 1.5rem;
-    --text-headline-sm--line-height: 2rem;
-    --text-headline-sm--letter-spacing: -0.01em;
-    --text-headline-sm--font-weight: 600;
-    --text-title-lg: 1.375rem;
-    --text-title-lg--line-height: 1.75rem;
-    --text-title-lg--font-weight: 550;
-    --text-title: 1rem;
-    --text-title--line-height: 1.5rem;
+    --text-display: 1.5rem;
+    --text-display--line-height: 1.875rem;
+    --text-display--font-weight: 700;
+    --text-headline: 1.25rem;
+    --text-headline--line-height: 1.625rem;
+    --text-headline--font-weight: 700;
+    --text-title-lg: 1.125rem;
+    --text-title-lg--line-height: 1.5rem;
+    --text-title-lg--font-weight: 700;
+    --text-title: 0.875rem;
+    --text-title--line-height: 1.25rem;
     --text-title--font-weight: 600;
-    --text-body-lg: 1rem;
-    --text-body-lg--line-height: 1.5rem;
-    --text-body: 0.875rem;
+    --text-body-lg: 0.875rem;
+    --text-body-lg--line-height: 1.375rem;
+    --text-body: 0.8125rem;
     --text-body--line-height: 1.25rem;
     --text-body-sm: 0.75rem;
     --text-body-sm--line-height: 1rem;
-    --text-label: 0.875rem;
+    --text-label: 0.8125rem;
     --text-label--line-height: 1.25rem;
-    --text-label--font-weight: 600;
+    --text-label--font-weight: 500;
     --text-label-sm: 0.75rem;
     --text-label-sm--line-height: 1rem;
-    --text-label-sm--font-weight: 600;
+    --text-label-sm--font-weight: 500;
 }
 
 @layer base {
     html {
-        @apply bg-surface-container text-on-surface;
+        @apply bg-page text-ink;
         -webkit-tap-highlight-color: transparent;
     }
 
@@ -130,7 +98,7 @@
     }
 
     :focus-visible {
-        outline: 3px solid var(--color-secondary);
+        outline: 2px solid var(--brand);
         outline-offset: 2px;
     }
 
@@ -150,67 +118,52 @@
     }
 }
 
-/* Hover, focus and press feedback: a tint of the element's own text colour. */
-@utility state-layer {
-    position: relative;
-    isolation: isolate;
-
-    &::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        border-radius: inherit;
-        background: currentColor;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 150ms var(--ease-standard);
-    }
-
-    &:hover::after {
-        opacity: 0.08;
-    }
-
-    &:focus-visible::after,
-    &:active::after {
-        opacity: 0.12;
-    }
-
-    &:disabled::after {
-        opacity: 0;
-    }
+@utility card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    padding: --spacing(4);
 }
 
-/* A white pane on the tinted page background. */
-@utility pane {
-    border-radius: var(--radius-xl);
-    background: var(--color-surface);
-    padding: --spacing(5);
+/* A list as a table. The link in a row covers the whole row. */
+@layer components {
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
 
-    @variant md {
-        padding: --spacing(6);
+        & th {
+            @apply border-b border-line px-2 py-2.5 text-title whitespace-nowrap;
+        }
+
+        & td {
+            @apply border-b border-line px-2 py-2 text-body-lg;
+            height: --spacing(12);
+        }
+
+        & tbody tr {
+            position: relative;
+            transition: background-color 150ms;
+
+            &:last-child td {
+                border-bottom: 0;
+            }
+
+            &:has(.row-link):hover {
+                background: var(--subtle);
+            }
+        }
     }
-}
 
-/* A door sign in the colour of its building. */
-@utility sign {
-    --edge: 0.5rem;
-    background: linear-gradient(to right, var(--accent-edge) var(--edge), var(--accent) var(--edge));
-    color: #fff;
-    padding-left: var(--edge);
-}
+    .row-link {
+        @apply text-title;
 
-/* A pane with its building's colour along the top. */
-@utility pane-accent {
-    padding-top: --spacing(7);
-    background: linear-gradient(var(--accent) 0.5rem, var(--color-surface) 0.5rem);
-}
-
-/* The sign-in panel shows every building colour at once. */
-@utility sign-stripes {
-    --bands:
-        var(--color-brand) 0 66%, #7a3ff2 0 73%, #d81b78 0 80%, #f0532d 0 87%, #f07a00 0 94%, #179c7d 0;
-    background: linear-gradient(115deg, var(--bands));
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+        }
+    }
 }
 
 /* Text written in the imprint editor. */
@@ -219,7 +172,7 @@
     overflow-wrap: anywhere;
 
     & :is(h1, h2) {
-        @apply mt-8 mb-2 text-headline-sm first:mt-0;
+        @apply mt-8 mb-2 text-title-lg first:mt-0;
     }
 
     & :is(h3, h4) {
@@ -239,7 +192,7 @@
     }
 
     & a {
-        @apply text-primary underline underline-offset-2;
+        @apply text-brand underline underline-offset-2;
     }
 
     & img {
@@ -248,22 +201,22 @@
     }
 }
 
-/* CKEditor in Material colours */
+/* CKEditor in the colours of the application */
 .ck.ck-editor {
-    --ck-border-radius: var(--radius-xs);
-    --ck-color-base-background: var(--color-surface-container-low);
-    --ck-color-toolbar-background: var(--color-surface-container-high);
-    --ck-color-toolbar-border: var(--color-outline-variant);
-    --ck-color-base-border: var(--color-outline-variant);
-    --ck-color-text: var(--color-on-surface);
-    --ck-color-button-default-hover-background: var(--color-surface-container-highest);
-    --ck-color-button-on-background: var(--color-secondary-container);
-    --ck-color-button-on-hover-background: var(--color-secondary-container);
-    --ck-color-button-on-color: var(--color-on-secondary-container);
-    --ck-color-dropdown-panel-background: var(--color-surface-container);
-    --ck-color-list-background: var(--color-surface-container);
-    --ck-color-list-button-hover-background: var(--color-surface-container-highest);
-    --ck-color-focus-border: var(--color-primary);
+    --ck-border-radius: var(--radius-md);
+    --ck-color-base-background: var(--card);
+    --ck-color-toolbar-background: var(--subtle);
+    --ck-color-toolbar-border: var(--line);
+    --ck-color-base-border: var(--line);
+    --ck-color-text: var(--ink);
+    --ck-color-button-default-hover-background: var(--subtle);
+    --ck-color-button-on-background: var(--solid);
+    --ck-color-button-on-hover-background: var(--solid);
+    --ck-color-button-on-color: var(--on-solid);
+    --ck-color-dropdown-panel-background: var(--card);
+    --ck-color-list-background: var(--card);
+    --ck-color-list-button-hover-background: var(--subtle);
+    --ck-color-focus-border: var(--brand);
 }
 
 .ck-editor__editable_inline {

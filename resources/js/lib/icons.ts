@@ -1,50 +1,47 @@
-/** Material Symbols (rounded). Import here what the interface uses. */
-import add from '@material-symbols/svg-400/rounded/add.svg?raw';
-import arrowBack from '@material-symbols/svg-400/rounded/arrow_back.svg?raw';
-import backup from '@material-symbols/svg-400/rounded/database.svg?raw';
-import barcode from '@material-symbols/svg-400/rounded/barcode_scanner.svg?raw';
-import building from '@material-symbols/svg-400/rounded/domain.svg?raw';
-import check from '@material-symbols/svg-400/rounded/check.svg?raw';
-import close from '@material-symbols/svg-400/rounded/close.svg?raw';
-import darkMode from '@material-symbols/svg-400/rounded/dark_mode.svg?raw';
-import deleteIcon from '@material-symbols/svg-400/rounded/delete.svg?raw';
-import dropDown from '@material-symbols/svg-400/rounded/keyboard_arrow_down.svg?raw';
-import download from '@material-symbols/svg-400/rounded/download.svg?raw';
-import edit from '@material-symbols/svg-400/rounded/edit.svg?raw';
-import error from '@material-symbols/svg-400/rounded/error.svg?raw';
-import external from '@material-symbols/svg-400/rounded/open_in_new.svg?raw';
-import imprint from '@material-symbols/svg-400/rounded/gavel.svg?raw';
-import instrument from '@material-symbols/svg-400/rounded/biotech.svg?raw';
-import instrumentFill from '@material-symbols/svg-400/rounded/biotech-fill.svg?raw';
-import lightMode from '@material-symbols/svg-400/rounded/light_mode.svg?raw';
-import location from '@material-symbols/svg-400/rounded/location_on.svg?raw';
-import locationFill from '@material-symbols/svg-400/rounded/location_on-fill.svg?raw';
-import login from '@material-symbols/svg-400/rounded/login.svg?raw';
-import logout from '@material-symbols/svg-400/rounded/logout.svg?raw';
-import move from '@material-symbols/svg-400/rounded/move_location.svg?raw';
-import next from '@material-symbols/svg-400/rounded/chevron_right.svg?raw';
-import overview from '@material-symbols/svg-400/rounded/dashboard.svg?raw';
-import overviewFill from '@material-symbols/svg-400/rounded/dashboard-fill.svg?raw';
-import palette from '@material-symbols/svg-400/rounded/palette.svg?raw';
-import person from '@material-symbols/svg-400/rounded/person.svg?raw';
-import photo from '@material-symbols/svg-400/rounded/photo_camera.svg?raw';
-import prev from '@material-symbols/svg-400/rounded/chevron_left.svg?raw';
-import print from '@material-symbols/svg-400/rounded/print.svg?raw';
-import search from '@material-symbols/svg-400/rounded/search.svg?raw';
-import security from '@material-symbols/svg-400/rounded/security.svg?raw';
-import settings from '@material-symbols/svg-400/rounded/settings.svg?raw';
-import settingsFill from '@material-symbols/svg-400/rounded/settings-fill.svg?raw';
-import systemMode from '@material-symbols/svg-400/rounded/desktop_windows.svg?raw';
-import users from '@material-symbols/svg-400/rounded/group.svg?raw';
-import usersFill from '@material-symbols/svg-400/rounded/group-fill.svg?raw';
-import visibility from '@material-symbols/svg-400/rounded/visibility.svg?raw';
-import visibilityOff from '@material-symbols/svg-400/rounded/visibility_off.svg?raw';
+/** Phosphor icons, regular weight. Import here what the interface uses. */
+import add from '@phosphor-icons/core/regular/plus.svg?raw';
+import arrowBack from '@phosphor-icons/core/regular/arrow-left.svg?raw';
+import backup from '@phosphor-icons/core/regular/database.svg?raw';
+import barcode from '@phosphor-icons/core/regular/barcode.svg?raw';
+import building from '@phosphor-icons/core/regular/buildings.svg?raw';
+import calendar from '@phosphor-icons/core/regular/calendar-dots.svg?raw';
+import check from '@phosphor-icons/core/regular/check.svg?raw';
+import close from '@phosphor-icons/core/regular/x.svg?raw';
+import darkMode from '@phosphor-icons/core/regular/moon.svg?raw';
+import deleteIcon from '@phosphor-icons/core/regular/trash.svg?raw';
+import download from '@phosphor-icons/core/regular/download-simple.svg?raw';
+import dropDown from '@phosphor-icons/core/regular/caret-down.svg?raw';
+import edit from '@phosphor-icons/core/regular/pencil-simple.svg?raw';
+import error from '@phosphor-icons/core/regular/warning-circle.svg?raw';
+import external from '@phosphor-icons/core/regular/arrow-square-out.svg?raw';
+import imprint from '@phosphor-icons/core/regular/scales.svg?raw';
+import instrument from '@phosphor-icons/core/regular/microscope.svg?raw';
+import lightMode from '@phosphor-icons/core/regular/sun.svg?raw';
+import location from '@phosphor-icons/core/regular/map-pin.svg?raw';
+import logout from '@phosphor-icons/core/regular/sign-out.svg?raw';
+import menu from '@phosphor-icons/core/regular/list.svg?raw';
+import move from '@phosphor-icons/core/regular/map-pin-area.svg?raw';
+import next from '@phosphor-icons/core/regular/caret-right.svg?raw';
+import overview from '@phosphor-icons/core/regular/squares-four.svg?raw';
+import palette from '@phosphor-icons/core/regular/palette.svg?raw';
+import person from '@phosphor-icons/core/regular/user.svg?raw';
+import photo from '@phosphor-icons/core/regular/camera.svg?raw';
+import prev from '@phosphor-icons/core/regular/caret-left.svg?raw';
+import print from '@phosphor-icons/core/regular/printer.svg?raw';
+import room from '@phosphor-icons/core/regular/door.svg?raw';
+import search from '@phosphor-icons/core/regular/magnifying-glass.svg?raw';
+import security from '@phosphor-icons/core/regular/shield-check.svg?raw';
+import sidebar from '@phosphor-icons/core/regular/sidebar-simple.svg?raw';
+import systemMode from '@phosphor-icons/core/regular/monitor.svg?raw';
+import users from '@phosphor-icons/core/regular/users.svg?raw';
+import visibility from '@phosphor-icons/core/regular/eye.svg?raw';
+import visibilityOff from '@phosphor-icons/core/regular/eye-slash.svg?raw';
 
 export const icons = {
-    add, arrowBack, backup, barcode, building, check, close, darkMode, delete: deleteIcon, download, dropDown, edit,
-    error, external, imprint, instrument, instrumentFill, lightMode, location, locationFill, login, logout, move, next,
-    overview, overviewFill, palette, person, photo, prev, print, search, security, settings, settingsFill, systemMode,
-    users, usersFill, visibility, visibilityOff,
+    add, arrowBack, backup, barcode, building, calendar, check, close, darkMode, delete: deleteIcon, download,
+    dropDown, edit, error, external, imprint, instrument, lightMode, location, logout, menu, move, next, overview,
+    palette, person, photo, prev, print, room, search, security, sidebar, systemMode, users, visibility,
+    visibilityOff,
 };
 
 export type IconName = keyof typeof icons;

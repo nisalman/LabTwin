@@ -8,6 +8,7 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use Inertia\Inertia;
 use Inertia\Testing\AssertableInertia as Assert;
 use PragmaRX\Google2FA\Google2FA;
 use Tests\TestCase;
@@ -15,6 +16,20 @@ use Tests\TestCase;
 class AuthenticationTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_too_many_sign_in_attempts_show_an_error_page(): void
+    {
+        foreach (range(1, 5) as $ignored) {
+            $this->post('/login', ['email' => 'nobody@example.org', 'password' => 'wrong']);
+        }
+
+        // Each real request starts without the props shared by the one before.
+        Inertia::flushShared();
+
+        $this->post('/login', ['email' => 'nobody@example.org', 'password' => 'wrong'])
+            ->assertTooManyRequests()
+            ->assertInertia(fn (Assert $page) => $page->component('Error')->where('status', 429)->where('auth.user', null));
+    }
 
     public function test_sign_in_and_out(): void
     {

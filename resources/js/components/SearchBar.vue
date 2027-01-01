@@ -6,8 +6,8 @@
 import { router } from '@inertiajs/vue3';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { index } from '@/routes/instruments';
-import MdIcon from './MdIcon.vue';
-import MdIconButton from './MdIconButton.vue';
+import UiIcon from './UiIcon.vue';
+import UiIconButton from './UiIconButton.vue';
 
 const props = defineProps<{ live?: boolean; term?: string }>();
 
@@ -57,10 +57,10 @@ onBeforeUnmount(() => {
 <template>
     <form
         role="search"
-        class="flex h-14 items-center rounded-[1.75rem] bg-surface-container-highest pr-2 pl-5 transition-colors focus-within:bg-surface-container-lowest focus-within:outline-3 focus-within:outline-secondary"
+        class="flex h-10 items-center rounded-md border border-field bg-card pr-1 pl-3 transition-colors duration-150 focus-within:border-brand focus-within:outline-1 focus-within:outline-brand pointer-coarse:h-12"
         @submit.prevent="visit(true)"
     >
-        <MdIcon name="barcode" class="text-on-surface-variant" />
+        <UiIcon name="barcode" class="text-muted" />
         <input
             ref="input"
             v-model="text"
@@ -70,16 +70,16 @@ onBeforeUnmount(() => {
             aria-label="Search instruments"
             aria-keyshortcuts="/"
             placeholder="Scan a label or search"
-            class="h-full min-w-0 flex-1 bg-transparent px-4 text-body-lg text-on-surface outline-none placeholder:text-on-surface-variant [&::-webkit-search-cancel-button]:hidden"
+            class="h-full min-w-0 flex-1 bg-transparent px-3 text-body-lg text-ink outline-none placeholder:text-muted max-lg:text-[1rem] [&::-webkit-search-cancel-button]:hidden"
             @input="onInput"
         />
-        <MdIconButton v-if="text" icon="close" label="Clear search" @click="clear" />
+        <UiIconButton v-if="text" icon="close" label="Clear search" @click="clear" />
         <button
             type="submit"
             aria-label="Search"
-            class="state-layer grid size-10 shrink-0 place-items-center rounded-[1.25rem] text-on-surface-variant"
+            class="grid size-8 shrink-0 place-items-center rounded-md text-muted transition-colors duration-150 hover:bg-subtle hover:text-ink pointer-coarse:size-11"
         >
-            <MdIcon name="search" />
+            <UiIcon name="search" size="1.125rem" />
         </button>
     </form>
 </template>

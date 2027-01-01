@@ -5,16 +5,14 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite",
-        "theme": "node scripts/material-theme.mjs",
         "types": "vue-tsc --noEmit"
     },
     "devDependencies": {
-        "@fontsource-variable/commissioner": "^6.0.2",
+        "@fontsource-variable/geist": "^6.0.2",
         "@inertiajs/vite": "^3.12.0",
         "@inertiajs/vue3": "^3.12.0",
         "@laravel/vite-plugin-wayfinder": "^0.1.15",
-        "@material-symbols/svg-400": "^0.51.0",
-        "@material/material-color-utilities": "^0.4.0",
+        "@phosphor-icons/core": "^2.1.1",
         "@tailwindcss/vite": "^4.0.0",
         "@types/node": "^26.6.12",
         "@vitejs/plugin-vue": "^6.1.2",

@@ -5,10 +5,10 @@ import ConfirmDelete, { type DeleteTarget } from '@/components/ConfirmDelete.vue
 import InstrumentPhoto from '@/components/InstrumentPhoto.vue';
 import LocationPicker from '@/components/LocationPicker.vue';
 import LocationSign from '@/components/LocationSign.vue';
-import MdButton from '@/components/MdButton.vue';
-import MdDialog from '@/components/MdDialog.vue';
-import MdIcon from '@/components/MdIcon.vue';
-import MdTextField from '@/components/MdTextField.vue';
+import UiButton from '@/components/UiButton.vue';
+import UiDialog from '@/components/UiDialog.vue';
+import UiIcon from '@/components/UiIcon.vue';
+import UiTextField from '@/components/UiTextField.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import { formatDate, formatDateTime } from '@/lib/format';
 import { destroy, edit, index, labels, move } from '@/routes/instruments';
@@ -39,72 +39,85 @@ const deleting = ref<DeleteTarget | null>(null);
 </script>
 
 <template>
-    <section class="pane">
-        <PageHeader :title="instrument.name" :back="{ label: 'instruments', href: index.url() }">
-            <template v-if="signedIn">
-                <MdButton variant="outlined" icon="edit" :href="edit.url(instrument.id)">Edit</MdButton>
-                <MdButton
-                    variant="danger-text"
-                    icon="delete"
-                    @click="deleting = { name: instrument.name, url: destroy.url(instrument.id) }"
-                >
-                    Delete
-                </MdButton>
-            </template>
-        </PageHeader>
+    <PageHeader :title="instrument.name" :back="{ label: 'instruments', href: index.url() }">
+        <template v-if="signedIn">
+            <UiButton variant="outlined" icon="edit" :href="edit.url(instrument.id)">Edit</UiButton>
+            <UiButton
+                variant="danger-text"
+                icon="delete"
+                @click="deleting = { name: instrument.name, url: destroy.url(instrument.id) }"
+            >
+                Delete
+            </UiButton>
+        </template>
+    </PageHeader>
 
-        <div class="grid items-start gap-6 lg:grid-cols-[3fr_2fr] lg:gap-10">
-            <div>
+    <div class="grid items-start gap-3 lg:grid-cols-[3fr_2fr]">
+        <div class="grid gap-3">
+            <section class="card flex flex-wrap items-start justify-between gap-4" aria-label="Location">
                 <LocationSign :location="instrument.location" />
-                <div class="mt-4 flex flex-wrap gap-2">
-                    <MdButton icon="move" @click="startMove">Move</MdButton>
-                    <MdButton variant="tonal" icon="print" @click="printing = true">Print labels</MdButton>
+                <UiButton icon="move" @click="startMove">Move</UiButton>
+            </section>
+
+            <section class="card">
+                <h2 class="mb-4 text-title-lg">Details</h2>
+                <dl class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                <div>
+                    <dt class="text-body-sm text-muted">Inventory number</dt>
+                    <dd class="text-title wrap-anywhere">{{ instrument.inventory_number }}</dd>
                 </div>
+                <div>
+                    <dt class="text-body-sm text-muted">Calibration date</dt>
+                    <dd class="text-title">{{ formatDate(instrument.calibration_date) }}</dd>
+                </div>
+                <div>
+                    <dt class="text-body-sm text-muted">Digital resource</dt>
+                    <dd class="text-title wrap-anywhere">
+                        <a
+                            v-if="resourceLink"
+                            :href="resourceLink"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-brand underline underline-offset-2"
+                        >
+                            {{ instrument.digital_resource }}
+                            <UiIcon name="external" size="1rem" class="align-[-0.15em]" />
+                        </a>
+                        <template v-else>{{ instrument.digital_resource }}</template>
+                    </dd>
+                </div>
+                <div v-if="instrument.updated_at">
+                    <dt class="text-body-sm text-muted">Last changed</dt>
+                    <dd class="text-title">{{ formatDateTime(instrument.updated_at) }}</dd>
+                </div>
+            </dl>
+            </section>
+        </div>
 
-                <dl class="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-                    <div>
-                        <dt class="text-body text-on-surface-variant">Inventory number</dt>
-                        <dd class="text-body-lg wrap-anywhere">{{ instrument.inventory_number }}</dd>
-                    </div>
-                    <div>
-                        <dt class="text-body text-on-surface-variant">Calibration date</dt>
-                        <dd class="text-body-lg">{{ formatDate(instrument.calibration_date) }}</dd>
-                    </div>
-                    <div>
-                        <dt class="text-body text-on-surface-variant">Digital resource</dt>
-                        <dd class="text-body-lg wrap-anywhere">
-                            <a
-                                v-if="resourceLink"
-                                :href="resourceLink"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="text-primary underline underline-offset-2"
-                            >
-                                {{ instrument.digital_resource }}
-                                <MdIcon name="external" size="1rem" class="align-[-0.15em]" />
-                            </a>
-                            <template v-else>{{ instrument.digital_resource }}</template>
-                        </dd>
-                    </div>
-                    <div v-if="instrument.updated_at">
-                        <dt class="text-body text-on-surface-variant">Last changed</dt>
-                        <dd class="text-body-lg">{{ formatDateTime(instrument.updated_at) }}</dd>
-                    </div>
-                </dl>
-            </div>
-
-            <div class="grid gap-4 sm:max-lg:grid-cols-2">
-                <InstrumentPhoto :photo="instrument.photo" :building-id="instrument.location?.building?.id" icon-size="4rem" class="aspect-[4/3] w-full rounded-lg" />
-                <figure class="self-start rounded-lg bg-white p-4 text-center text-black">
+        <div class="grid gap-3 sm:max-lg:grid-cols-2">
+            <section class="card" aria-label="Photo">
+                <InstrumentPhoto
+                    :photo="instrument.photo"
+                    :building-id="instrument.location?.building?.id"
+                    icon-size="4rem"
+                    class="aspect-[4/3] w-full"
+                />
+            </section>
+            <section class="card">
+                <div class="mb-3 flex items-center justify-between gap-3">
+                    <h2 class="text-title-lg">Label</h2>
+                    <UiButton variant="outlined" icon="print" @click="printing = true">Print labels</UiButton>
+                </div>
+                <figure class="rounded-md border border-line bg-white p-4 text-center text-black">
                     <div v-if="barcode" class="[&>svg]:mx-auto [&>svg]:h-16 [&>svg]:w-full" v-html="barcode" />
-                    <p v-else class="text-body">This code has characters that a barcode cannot show.</p>
+                    <p v-else class="text-body-lg">This code has characters that a barcode cannot show.</p>
                     <figcaption class="mt-2 text-title tabular-nums wrap-anywhere">{{ instrument.code }}</figcaption>
                 </figure>
-            </div>
+            </section>
         </div>
-    </section>
+    </div>
 
-    <MdDialog v-model:open="moving" :title="`Move ${instrument.name}`">
+    <UiDialog v-model:open="moving" :title="`Move ${instrument.name}`">
         <form v-if="locations" @submit.prevent="submitMove">
             <LocationPicker
                 v-model="moveForm.place_id"
@@ -113,15 +126,15 @@ const deleting = ref<DeleteTarget | null>(null);
                 :error="moveForm.errors.place_id"
             />
             <div class="mt-6 flex justify-end gap-2">
-                <MdButton variant="text" @click="moving = false">Cancel</MdButton>
-                <MdButton type="submit" :disabled="moveForm.processing || !moveForm.place_id">Move here</MdButton>
+                <UiButton variant="outlined" @click="moving = false">Cancel</UiButton>
+                <UiButton type="submit" :disabled="moveForm.processing || !moveForm.place_id">Move here</UiButton>
             </div>
         </form>
-    </MdDialog>
+    </UiDialog>
 
-    <MdDialog v-model:open="printing" title="Print labels">
+    <UiDialog v-model:open="printing" title="Print labels">
         <form @submit.prevent="print">
-            <MdTextField
+            <UiTextField
                 v-model="count"
                 label="Number of labels"
                 type="number"
@@ -131,11 +144,11 @@ const deleting = ref<DeleteTarget | null>(null);
                 hint="Up to 200 at a time"
             />
             <div class="mt-6 flex justify-end gap-2">
-                <MdButton variant="text" @click="printing = false">Cancel</MdButton>
-                <MdButton type="submit">Preview labels</MdButton>
+                <UiButton variant="outlined" @click="printing = false">Cancel</UiButton>
+                <UiButton type="submit">Preview labels</UiButton>
             </div>
         </form>
-    </MdDialog>
+    </UiDialog>
 
     <ConfirmDelete v-model="deleting" />
 </template>

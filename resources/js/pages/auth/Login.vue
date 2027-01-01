@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, useForm } from '@inertiajs/vue3';
-import MdButton from '@/components/MdButton.vue';
-import MdTextField from '@/components/MdTextField.vue';
+import UiButton from '@/components/UiButton.vue';
+import UiTextField from '@/components/UiTextField.vue';
 import { register } from '@/routes';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
@@ -14,13 +14,13 @@ const submit = () => form.submit(store(), { onError: () => form.reset('password'
 
 <template>
     <Head title="Sign in" />
-    <h1 class="mb-6 text-headline">Sign in</h1>
-    <p v-if="status" role="status" class="mb-4 rounded-md bg-primary-container p-4 text-body text-on-primary-container">
+    <h1 class="mb-6 text-center text-headline">Sign in</h1>
+    <p v-if="status" role="status" class="mb-4 rounded-md bg-success-soft p-3 text-body text-success-ink">
         {{ status }}
     </p>
     <form class="grid gap-4" novalidate @submit.prevent="submit">
-        <MdTextField v-model="form.email" label="Email" type="email" autocomplete="username" autofocus :error="form.errors.email" />
-        <MdTextField
+        <UiTextField v-model="form.email" label="Email" type="email" autocomplete="username" autofocus :error="form.errors.email" />
+        <UiTextField
             v-model="form.password"
             label="Password"
             type="password"
@@ -28,15 +28,15 @@ const submit = () => form.submit(store(), { onError: () => form.reset('password'
             :error="form.errors.password"
         />
         <div class="flex flex-wrap items-center justify-between gap-2">
-            <label class="flex min-h-10 cursor-pointer items-center gap-3 text-body">
-                <input v-model="form.remember" type="checkbox" class="size-[1.125rem] accent-primary" />Stay signed in
+            <label class="flex min-h-9 cursor-pointer items-center gap-2 text-body-lg">
+                <input v-model="form.remember" type="checkbox" class="size-4 accent-brand" />Stay signed in
             </label>
-            <Link :href="request.url()" class="text-body text-primary underline underline-offset-2">Forgot password?</Link>
+            <Link :href="request.url()" class="text-body-lg text-brand underline underline-offset-2">Forgot password?</Link>
         </div>
-        <MdButton type="submit" class="min-h-14 rounded-[1.75rem]!" :disabled="form.processing">Sign in</MdButton>
+        <UiButton type="submit" class="mt-1 min-h-10" :disabled="form.processing">Sign in</UiButton>
     </form>
-    <p class="mt-6 text-body">
+    <p class="mt-5 text-center text-body-lg">
         No account yet?
-        <Link :href="register.url()" class="text-primary underline underline-offset-2">Create one</Link>
+        <Link :href="register.url()" class="text-brand underline underline-offset-2">Create one</Link>
     </p>
 </template>

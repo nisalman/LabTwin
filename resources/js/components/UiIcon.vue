@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { icons, type IconName } from '@/lib/icons';
 
-withDefaults(defineProps<{ name: IconName; size?: string }>(), { size: '1.5rem' });
+withDefaults(defineProps<{ name: IconName; size?: string }>(), { size: '1.25rem' });
 </script>
 
 <template>

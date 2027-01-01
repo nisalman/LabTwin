@@ -74,3 +74,9 @@ export interface Toast {
     kind: 'success' | 'error';
     message: string;
 }
+
+/** One month in a chart. */
+export interface Point {
+    label: string;
+    value: number;
+}

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref, useId } from 'vue';
-import MdIcon from './MdIcon.vue';
+import UiIcon from './UiIcon.vue';
 
 defineProps<{ current: string | null; error?: string; round?: boolean }>();
 
@@ -20,8 +20,8 @@ onBeforeUnmount(() => preview.value && URL.revokeObjectURL(preview.value));
 <template>
     <div class="flex items-center gap-4">
         <span
-            class="grid size-24 shrink-0 place-items-center overflow-hidden bg-secondary-container text-on-secondary-container"
-            :class="round ? 'rounded-[3rem]' : 'rounded-lg'"
+            class="grid size-20 shrink-0 place-items-center overflow-hidden border border-line bg-subtle text-muted"
+            :class="round ? 'rounded-full' : 'rounded-md'"
         >
             <img
                 v-if="preview ?? current"
@@ -30,7 +30,7 @@ onBeforeUnmount(() => preview.value && URL.revokeObjectURL(preview.value));
                 class="size-full bg-white"
                 :class="round ? 'object-cover' : 'object-contain'"
             />
-            <MdIcon v-else name="photo" />
+            <UiIcon v-else name="photo" />
         </span>
         <div class="min-w-0">
             <input
@@ -43,11 +43,11 @@ onBeforeUnmount(() => preview.value && URL.revokeObjectURL(preview.value));
             />
             <label
                 :for="id"
-                class="state-layer inline-flex min-h-10 cursor-pointer items-center rounded-[1.25rem] border border-outline px-5 text-label peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-secondary"
+                class="inline-flex min-h-9 cursor-pointer items-center rounded-md border border-line bg-card px-3 text-label transition-colors duration-150 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand hover:bg-subtle pointer-coarse:min-h-11"
             >
                 {{ preview ?? current ? 'Change photo' : 'Choose photo' }}
             </label>
-            <p :id="`${id}-help`" class="mt-1 truncate text-body-sm" :class="error ? 'text-error' : 'text-on-surface-variant'">
+            <p :id="`${id}-help`" class="mt-1.5 truncate text-body-sm" :class="error ? 'text-danger' : 'text-muted'">
                 {{ error ?? file?.name ?? 'JPG, PNG, GIF or WebP up to 2 MB' }}
             </p>
         </div>

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
-import MdButton from '@/components/MdButton.vue';
-import MdSelect from '@/components/MdSelect.vue';
-import MdTextField from '@/components/MdTextField.vue';
+import UiButton from '@/components/UiButton.vue';
+import UiSelect from '@/components/UiSelect.vue';
+import UiTextField from '@/components/UiTextField.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import ProfileFields, { profileData } from '@/components/ProfileFields.vue';
 import { index, store, update } from '@/routes/users';
@@ -32,17 +32,17 @@ function submit() {
 </script>
 
 <template>
-    <section class="pane">
-        <PageHeader :title="user ? `Edit ${user.full_name}` : 'Add user'" :back="{ label: 'users', href: index.url() }" />
+    <PageHeader :title="user ? `Edit ${user.full_name}` : 'Add user'" :back="{ label: 'users', href: index.url() }" />
 
-        <form class="grid max-w-5xl gap-x-10 gap-y-8 lg:grid-cols-[3fr_2fr]" novalidate @submit.prevent="submit">
+    <section class="card">
+        <form class="grid max-w-5xl gap-x-10 gap-y-6 lg:grid-cols-[3fr_2fr]" novalidate @submit.prevent="submit">
             <ProfileFields :form="form" :user="user" />
 
             <fieldset class="grid content-start gap-4">
                 <legend class="mb-4 text-title-lg">Access</legend>
-                <MdSelect v-model="form.role" label="Role" :options="roleOptions" :error="form.errors.role" />
-                <p class="px-4 text-body text-on-surface-variant">Admins also manage users, the imprint and backups.</p>
-                <MdTextField
+                <UiSelect v-model="form.role" label="Role" :options="roleOptions" :error="form.errors.role" />
+                <p class="-mt-2 text-body-sm text-muted">Admins also manage users, the imprint and backups.</p>
+                <UiTextField
                     v-model="form.password"
                     :label="user ? 'New password' : 'Password'"
                     type="password"
@@ -51,7 +51,7 @@ function submit() {
                     :hint="user ? 'Leave empty to keep the current one' : 'At least 8 characters'"
                     :error="form.errors.password"
                 />
-                <MdTextField
+                <UiTextField
                     v-model="form.password_confirmation"
                     label="Repeat password"
                     type="password"
@@ -60,9 +60,9 @@ function submit() {
                 />
             </fieldset>
 
-            <div class="flex gap-2 lg:col-span-2">
-                <MdButton type="submit" :disabled="form.processing">{{ user ? 'Save changes' : 'Add user' }}</MdButton>
-                <MdButton variant="text" :href="index.url()">Cancel</MdButton>
+            <div class="flex gap-2 border-t border-line pt-4 lg:col-span-2">
+                <UiButton type="submit" :disabled="form.processing">{{ user ? 'Save changes' : 'Add user' }}</UiButton>
+                <UiButton variant="outlined" :href="index.url()">Cancel</UiButton>
             </div>
         </form>
     </section>

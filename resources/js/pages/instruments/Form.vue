@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
 import LocationPicker from '@/components/LocationPicker.vue';
-import MdButton from '@/components/MdButton.vue';
-import MdTextField from '@/components/MdTextField.vue';
+import UiButton from '@/components/UiButton.vue';
+import UiTextField from '@/components/UiTextField.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import PhotoField from '@/components/PhotoField.vue';
 import { index, show, store, update } from '@/routes/instruments';
@@ -35,28 +35,28 @@ function submit() {
 </script>
 
 <template>
-    <section class="pane">
-        <PageHeader :title="instrument ? `Edit ${instrument.name}` : 'Add instrument'" :back />
+    <PageHeader :title="instrument ? `Edit ${instrument.name}` : 'Add instrument'" :back />
 
-        <form class="grid max-w-5xl gap-x-10 gap-y-8 lg:grid-cols-2" novalidate @submit.prevent="submit">
+    <section class="card">
+        <form class="grid max-w-5xl gap-x-10 gap-y-6 lg:grid-cols-2" novalidate @submit.prevent="submit">
             <fieldset class="grid content-start gap-4">
                 <legend class="mb-4 text-title-lg">Instrument</legend>
-                <MdTextField v-model="form.name" label="Name" :error="form.errors.name" />
-                <MdTextField
+                <UiTextField v-model="form.name" label="Name" :error="form.errors.name" />
+                <UiTextField
                     v-model="form.code"
                     label="Code"
                     autocapitalize="characters"
                     hint="Printed as a barcode: letters, digits, space and - . $ / + %"
                     :error="form.errors.code"
                 />
-                <MdTextField v-model="form.inventory_number" label="Inventory number" :error="form.errors.inventory_number" />
-                <MdTextField
+                <UiTextField v-model="form.inventory_number" label="Inventory number" :error="form.errors.inventory_number" />
+                <UiTextField
                     v-model="form.calibration_date"
                     label="Calibration date"
                     type="date"
                     :error="form.errors.calibration_date"
                 />
-                <MdTextField
+                <UiTextField
                     v-model="form.digital_resource"
                     label="Digital resource"
                     hint="Link to the manual, or a file reference"
@@ -80,11 +80,11 @@ function submit() {
                 </fieldset>
             </div>
 
-            <div class="flex gap-2 lg:col-span-2">
-                <MdButton type="submit" :disabled="form.processing">
+            <div class="flex gap-2 border-t border-line pt-4 lg:col-span-2">
+                <UiButton type="submit" :disabled="form.processing">
                     {{ instrument ? 'Save changes' : 'Add instrument' }}
-                </MdButton>
-                <MdButton variant="text" :href="back.href">Cancel</MdButton>
+                </UiButton>
+                <UiButton variant="outlined" :href="back.href">Cancel</UiButton>
             </div>
         </form>
     </section>

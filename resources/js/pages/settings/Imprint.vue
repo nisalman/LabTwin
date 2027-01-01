@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import MdButton from '@/components/MdButton.vue';
+import UiButton from '@/components/UiButton.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import { imprint } from '@/routes';
 import { update } from '@/routes/imprint';
@@ -42,19 +42,22 @@ onBeforeUnmount(() => editor?.destroy());
 
 <template>
     <PageHeader title="Imprint">
-        <MdButton variant="text" :href="imprint.url()">View page</MdButton>
+        <UiButton variant="outlined" :href="imprint.url()">View page</UiButton>
     </PageHeader>
-    <form class="max-w-4xl" @submit.prevent="form.submit(update(), { preserveScroll: true })">
-        <label for="imprint-html" class="sr-only">Imprint text</label>
-        <div class="prose max-w-none">
-            <textarea
-                id="imprint-html"
-                ref="textarea"
-                v-model="form.html"
-                rows="18"
-                class="w-full rounded-xs bg-surface-container-highest p-4"
-            />
-        </div>
-        <MdButton type="submit" class="mt-6" :disabled="form.processing">Save imprint</MdButton>
-    </form>
+
+    <section class="card">
+        <form class="max-w-4xl" @submit.prevent="form.submit(update(), { preserveScroll: true })">
+            <label for="imprint-html" class="sr-only">Imprint text</label>
+            <div class="prose max-w-none">
+                <textarea
+                    id="imprint-html"
+                    ref="textarea"
+                    v-model="form.html"
+                    rows="18"
+                    class="w-full rounded-md border border-field bg-card p-4"
+                />
+            </div>
+            <UiButton type="submit" class="mt-6" :disabled="form.processing">Save imprint</UiButton>
+        </form>
+    </section>
 </template>

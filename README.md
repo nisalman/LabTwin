@@ -74,7 +74,7 @@ Old addresses such as `/find/12` redirect to the new ones.
 
 ## Backups
 
-Admins create and download database backups under Settings. From the command line:
+Admins create and download database backups on the Backups page. From the command line:
 
 ```bash
 php artisan backup:database
@@ -90,7 +90,7 @@ composer check
 
 This runs the code style check, static analysis, the tests and the TypeScript check.
 
-- **Pages** are in `resources/js/pages`, one Vue file per page. Material components start with `Md` in `resources/js/components`.
-- **Colours** are set at the top of `scripts/material-theme.mjs`: three for the theme and six accents. Change them there and run `npm run theme`. Every building gets one of the accents and keeps it on all pages. Type, shape and motion are in `resources/css/app.css`.
+- **Pages** are in `resources/js/pages`, one Vue file per page. Shared controls start with `Ui` in `resources/js/components`, charts are in `components/charts`.
+- **Colours** are in `resources/css/theme.css`, each with a light and a dark value. Every building gets one of the six accents and keeps it on all pages. Type, radius and shadows are in `resources/css/app.css`.
 - **Links to the backend** use functions generated from the routes, for example `show.url(id)` from `@/routes/instruments`.
-- **Icons** are Material Symbols, listed in `resources/js/lib/icons.ts`.
+- **Icons** are [Phosphor](https://phosphoricons.com) icons, listed in `resources/js/lib/icons.ts`.

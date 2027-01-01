@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
 import { ref } from 'vue';
-import MdButton from './MdButton.vue';
-import MdDialog from './MdDialog.vue';
+import UiButton from './UiButton.vue';
+import UiDialog from './UiDialog.vue';
 
 /** Parent sets the target to open the dialog and to null to close it. */
 export interface DeleteTarget {
@@ -27,15 +27,15 @@ function confirm() {
 </script>
 
 <template>
-    <MdDialog
+    <UiDialog
         :open="target !== null"
         :title="`Delete ${target?.name}?`"
         @update:open="target = $event ? target : null"
     >
-        <p class="text-body text-on-surface-variant">{{ target?.consequence ?? 'This cannot be undone.' }}</p>
+        <p class="text-body text-muted">{{ target?.consequence ?? 'This cannot be undone.' }}</p>
         <div class="mt-6 flex justify-end gap-2">
-            <MdButton variant="text" @click="target = null">Cancel</MdButton>
-            <MdButton variant="danger" :disabled="processing" @click="confirm">Delete</MdButton>
+            <UiButton variant="outlined" @click="target = null">Cancel</UiButton>
+            <UiButton variant="danger" :disabled="processing" @click="confirm">Delete</UiButton>
         </div>
-    </MdDialog>
+    </UiDialog>
 </template>

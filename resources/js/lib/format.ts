@@ -1,3 +1,4 @@
+import type { Tone } from '@/components/UiBadge.vue';
 import type { Location } from '@/types';
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -19,3 +20,16 @@ export const locationLine = (location?: Location | null) =>
 /** The location without its building, for use next to a BuildingChip. */
 export const roomLine = (location?: Location | null) =>
     location ? [location.room?.name, location.place.name].filter(Boolean).join(', ') : 'No location recorded';
+
+/** How long ago an instrument was calibrated, for a badge. */
+export function calibrationAge(date: string | null): { tone: Tone; label: string } {
+    if (!date) return { tone: 'neutral', label: 'Not recorded' };
+
+    const day = new Date(`${date}T00:00`);
+    const yearAgo = new Date();
+    yearAgo.setFullYear(yearAgo.getFullYear() - 1);
+
+    if (day > new Date()) return { tone: 'info', label: 'In the future' };
+
+    return day < yearAgo ? { tone: 'warning', label: 'Over a year ago' } : { tone: 'success', label: 'Within a year' };
+}

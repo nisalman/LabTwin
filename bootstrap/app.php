@@ -46,6 +46,14 @@ return Application::configure(basePath: dirname(__DIR__))
                 return $response;
             }
 
+            // Some errors, such as too many requests, happen before the
+            // middleware has shared the user and the asset version.
+            if (Inertia::getShared('auth') === null) {
+                $middleware = app(HandleInertiaRequests::class);
+                Inertia::version(fn () => $middleware->version($request));
+                Inertia::share(rescue(fn () => $middleware->share($request), ['auth' => ['user' => null]], report: false));
+            }
+
             return Inertia::render('Error', ['status' => $status])
                 ->toResponse($request)
                 ->setStatusCode($status);

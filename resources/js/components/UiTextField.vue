@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, useAttrs, useId } from 'vue';
-import MdField from './MdField.vue';
-import MdIconButton from './MdIconButton.vue';
+import UiField from './UiField.vue';
+import UiIconButton from './UiIconButton.vue';
 
 defineOptions({ inheritAttrs: false });
 
@@ -27,7 +27,7 @@ defineExpose({ focus: () => input.value?.focus() });
 </script>
 
 <template>
-    <MdField v-slot="{ controlClass, describedBy }" :id :label :error :hint :optional>
+    <UiField v-slot="{ controlClass, describedBy }" :id :label :error :hint :optional>
         <textarea
             v-if="multiline"
             :id="id"
@@ -47,17 +47,17 @@ defineExpose({ focus: () => input.value?.focus() });
                 v-bind="attrs"
                 :type="revealed ? 'text' : props.type"
                 :required="!optional"
-                :class="[controlClass, type === 'password' && 'pr-14']"
+                :class="[controlClass, type === 'password' && 'pr-11']"
                 :aria-invalid="Boolean(error)"
                 :aria-describedby="describedBy"
             />
-            <MdIconButton
+            <UiIconButton
                 v-if="type === 'password'"
-                class="absolute! top-2 right-2"
+                class="absolute top-1 right-1 pointer-coarse:-top-0.5"
                 :icon="revealed ? 'visibilityOff' : 'visibility'"
                 :label="revealed ? 'Hide password' : 'Show password'"
                 @click="revealed = !revealed"
             />
         </template>
-    </MdField>
+    </UiField>
 </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, useForm } from '@inertiajs/vue3';
-import MdButton from '@/components/MdButton.vue';
-import MdTextField from '@/components/MdTextField.vue';
+import UiButton from '@/components/UiButton.vue';
+import UiTextField from '@/components/UiTextField.vue';
 import { store } from '@/routes/password/confirm';
 
 const form = useForm({ password: '' });
@@ -10,10 +10,10 @@ const submit = () => form.submit(store(), { onError: () => form.reset() });
 
 <template>
     <Head title="Confirm your password" />
-    <h1 class="mb-3 text-headline">Confirm your password</h1>
-    <p class="mb-6 text-on-surface-variant">Security settings ask for it once more.</p>
+    <h1 class="mb-3 text-center text-headline">Confirm your password</h1>
+    <p class="-mt-1 mb-6 text-center text-muted">Security settings ask for it once more.</p>
     <form class="grid gap-4" novalidate @submit.prevent="submit">
-        <MdTextField
+        <UiTextField
             v-model="form.password"
             label="Password"
             type="password"
@@ -21,6 +21,6 @@ const submit = () => form.submit(store(), { onError: () => form.reset() });
             autofocus
             :error="form.errors.password"
         />
-        <MdButton type="submit" class="min-h-14 rounded-[1.75rem]!" :disabled="form.processing">Continue</MdButton>
+        <UiButton type="submit" class="mt-1 min-h-10" :disabled="form.processing">Continue</UiButton>
     </form>
 </template>

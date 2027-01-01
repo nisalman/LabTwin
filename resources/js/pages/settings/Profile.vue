@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
-import MdButton from '@/components/MdButton.vue';
+import UiButton from '@/components/UiButton.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import ProfileFields, { profileData } from '@/components/ProfileFields.vue';
 import { update } from '@/routes/profile';
@@ -18,8 +18,11 @@ const submit = () =>
 
 <template>
     <PageHeader title="Profile" />
-    <form class="max-w-2xl" novalidate @submit.prevent="submit">
-        <ProfileFields :form="form" :user="user" />
-        <MdButton type="submit" class="mt-6" :disabled="form.processing">Save changes</MdButton>
-    </form>
+
+    <section class="card">
+        <form class="max-w-2xl" novalidate @submit.prevent="submit">
+            <ProfileFields :form="form" :user="user" />
+            <UiButton type="submit" class="mt-6" :disabled="form.processing">Save changes</UiButton>
+        </form>
+    </section>
 </template>

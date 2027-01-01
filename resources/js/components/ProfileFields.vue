@@ -2,7 +2,7 @@
 /** Personal details, shared by "Profile" and the user administration. */
 import type { InertiaForm } from '@inertiajs/vue3';
 import type { User } from '@/types';
-import MdTextField from './MdTextField.vue';
+import UiTextField from './UiTextField.vue';
 import PhotoField from './PhotoField.vue';
 
 export interface ProfileData {
@@ -44,9 +44,9 @@ export const profileData = (user: User | null): ProfileData => ({
             :current="user?.photo ?? null"
             :error="form.errors.photo"
         />
-        <MdTextField v-model="form.name" label="First name" autocomplete="given-name" :error="form.errors.name" />
-        <MdTextField v-model="form.lname" label="Last name" autocomplete="family-name" :error="form.errors.lname" />
-        <MdTextField
+        <UiTextField v-model="form.name" label="First name" autocomplete="given-name" :error="form.errors.name" />
+        <UiTextField v-model="form.lname" label="Last name" autocomplete="family-name" :error="form.errors.lname" />
+        <UiTextField
             v-model="form.email"
             label="Email"
             type="email"
@@ -54,12 +54,12 @@ export const profileData = (user: User | null): ProfileData => ({
             class="sm:col-span-2"
             :error="form.errors.email"
         />
-        <MdTextField v-model="form.position" label="Position" optional :error="form.errors.position" />
-        <MdTextField v-model="form.age" label="Age" inputmode="numeric" optional :error="form.errors.age" />
-        <MdTextField v-model="form.phone" label="Phone" type="tel" optional :error="form.errors.phone" />
-        <MdTextField v-model="form.address" label="Address" optional :error="form.errors.address" />
+        <UiTextField v-model="form.position" label="Position" optional :error="form.errors.position" />
+        <UiTextField v-model="form.age" label="Age" inputmode="numeric" optional :error="form.errors.age" />
+        <UiTextField v-model="form.phone" label="Phone" type="tel" optional :error="form.errors.phone" />
+        <UiTextField v-model="form.address" label="Address" optional :error="form.errors.address" />
         <div class="sm:col-span-2">
-            <MdTextField v-model="form.about" label="About" multiline maxlength="255" optional :error="form.errors.about" />
+            <UiTextField v-model="form.about" label="About" multiline maxlength="255" optional :error="form.errors.about" />
         </div>
     </div>
 </template>

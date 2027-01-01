@@ -5,10 +5,11 @@ export type Appearance = 'light' | 'dark' | 'system';
 const darkScreen = window.matchMedia('(prefers-color-scheme: dark)');
 const cookie = document.cookie.match(/(?:^|; )appearance=(light|dark)/)?.[1] as Appearance | undefined;
 const appearance = ref<Appearance>(cookie ?? 'system');
+const isDark = ref(document.documentElement.classList.contains('dark'));
 
 function apply() {
-    const dark = appearance.value === 'dark' || (appearance.value === 'system' && darkScreen.matches);
-    document.documentElement.classList.toggle('dark', dark);
+    isDark.value = appearance.value === 'dark' || (appearance.value === 'system' && darkScreen.matches);
+    document.documentElement.classList.toggle('dark', isDark.value);
 }
 
 /** Follow the operating system while "system" is selected. */
@@ -24,5 +25,5 @@ export function useAppearance() {
         apply();
     }
 
-    return { appearance, setAppearance };
+    return { appearance, isDark, setAppearance };
 }

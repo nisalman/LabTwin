@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, Link, useForm } from '@inertiajs/vue3';
-import MdButton from '@/components/MdButton.vue';
-import MdTextField from '@/components/MdTextField.vue';
+import UiButton from '@/components/UiButton.vue';
+import UiTextField from '@/components/UiTextField.vue';
 import { login } from '@/routes';
 import { store } from '@/routes/register';
 
@@ -11,12 +11,12 @@ const submit = () => form.submit(store(), { onError: () => form.reset('password'
 
 <template>
     <Head title="Create account" />
-    <h1 class="mb-6 text-headline">Create account</h1>
+    <h1 class="mb-6 text-center text-headline">Create account</h1>
     <form class="grid gap-4" novalidate @submit.prevent="submit">
-        <MdTextField v-model="form.name" label="First name" autocomplete="given-name" autofocus :error="form.errors.name" />
-        <MdTextField v-model="form.lname" label="Last name" autocomplete="family-name" :error="form.errors.lname" />
-        <MdTextField v-model="form.email" label="Email" type="email" autocomplete="username" :error="form.errors.email" />
-        <MdTextField
+        <UiTextField v-model="form.name" label="First name" autocomplete="given-name" autofocus :error="form.errors.name" />
+        <UiTextField v-model="form.lname" label="Last name" autocomplete="family-name" :error="form.errors.lname" />
+        <UiTextField v-model="form.email" label="Email" type="email" autocomplete="username" :error="form.errors.email" />
+        <UiTextField
             v-model="form.password"
             label="Password"
             type="password"
@@ -24,16 +24,16 @@ const submit = () => form.submit(store(), { onError: () => form.reset('password'
             hint="At least 8 characters"
             :error="form.errors.password"
         />
-        <MdTextField
+        <UiTextField
             v-model="form.password_confirmation"
             label="Repeat password"
             type="password"
             autocomplete="new-password"
         />
-        <MdButton type="submit" class="min-h-14 rounded-[1.75rem]!" :disabled="form.processing">Create account</MdButton>
+        <UiButton type="submit" class="mt-1 min-h-10" :disabled="form.processing">Create account</UiButton>
     </form>
-    <p class="mt-6 text-body">
+    <p class="mt-5 text-center text-body-lg">
         Already registered?
-        <Link :href="login.url()" class="text-primary underline underline-offset-2">Sign in</Link>
+        <Link :href="login.url()" class="text-brand underline underline-offset-2">Sign in</Link>
     </p>
 </template>

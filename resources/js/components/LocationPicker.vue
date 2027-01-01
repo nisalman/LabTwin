@@ -2,7 +2,7 @@
 /** Building, room, place: each choice narrows the next. */
 import { computed, ref, watch } from 'vue';
 import type { Building, Location } from '@/types';
-import MdSelect from './MdSelect.vue';
+import UiSelect from './UiSelect.vue';
 
 const props = defineProps<{ buildings: Building[]; current?: Location | null; error?: string }>();
 const placeId = defineModel<number | ''>({ required: true });
@@ -22,15 +22,15 @@ watch(roomId, () => (placeId.value = only(places.value)), { flush: 'sync' });
 
 <template>
     <div class="grid gap-4">
-        <MdSelect v-model="buildingId" label="Building" placeholder="Choose a building" :options="buildings" />
-        <MdSelect
+        <UiSelect v-model="buildingId" label="Building" placeholder="Choose a building" :options="buildings" />
+        <UiSelect
             v-model="roomId"
             label="Room"
             :placeholder="buildingId && !rooms.length ? 'This building has no rooms' : 'Choose a room'"
             :options="rooms"
             :disabled="!rooms.length"
         />
-        <MdSelect
+        <UiSelect
             v-model="placeId"
             label="Place"
             :placeholder="roomId && !places.length ? 'This room has no places' : 'Choose a place'"

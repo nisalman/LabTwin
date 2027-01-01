@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useId } from 'vue';
 import type { NamedItem } from '@/types';
-import MdField from './MdField.vue';
-import MdIcon from './MdIcon.vue';
+import UiField from './UiField.vue';
+import UiIcon from './UiIcon.vue';
 
 defineProps<{ label: string; options: NamedItem[]; error?: string; placeholder?: string; disabled?: boolean }>();
 
@@ -11,12 +11,12 @@ const id = useId();
 </script>
 
 <template>
-    <MdField v-slot="{ controlClass, describedBy }" :id :label :error :class="disabled && 'opacity-50'">
+    <UiField v-slot="{ controlClass, describedBy }" :id :label :error :class="disabled && 'opacity-50'">
         <select
             :id="id"
             v-model="model"
             :disabled="disabled"
-            :class="[controlClass, 'appearance-none truncate pr-12']"
+            :class="[controlClass, 'appearance-none truncate pr-9']"
             :aria-invalid="Boolean(error)"
             :aria-describedby="describedBy"
         >
@@ -25,11 +25,11 @@ const id = useId();
                 v-for="option in options"
                 :key="option.id"
                 :value="option.id"
-                class="bg-surface-container text-on-surface"
+                class="bg-card text-ink"
             >
                 {{ option.name }}
             </option>
         </select>
-        <MdIcon name="dropDown" class="pointer-events-none absolute top-4 right-4 text-on-surface-variant" />
-    </MdField>
+        <UiIcon name="dropDown" size="1rem" class="pointer-events-none absolute top-3 right-3 text-muted" />
+    </UiField>
 </template>

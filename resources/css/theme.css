@@ -1,0 +1,62 @@
+/*
+ * The colours of the application. Each one is light-dark(light, dark); the
+ * "dark" class on <html> switches between them.
+ */
+:root {
+    color-scheme: light;
+    --page: light-dark(#f8f9fa, #1a1e22);
+    --card: light-dark(#ffffff, #1a1a1a);
+    --subtle: light-dark(#f3f5f8, #24282d);
+    --line: light-dark(#e8e9ec, #2c2f35);
+    --field: light-dark(#c4c9d1, #474b51);
+    --ink: light-dark(#2f3a4b, #bcc7d8);
+    --muted: light-dark(#5f6875, #929aa7);
+    --solid: light-dark(#1e293b, #b2bed2);
+    --on-solid: light-dark(#ffffff, #141a24);
+    --brand: light-dark(#0f766e, #5cc3b8);
+    --success-soft: light-dark(#ecf5f1, #1c2e26);
+    --success-ink: light-dark(#04704f, #64bc99);
+    --danger: light-dark(#b91c1c, #ee8f86);
+    --danger-soft: light-dark(#fcecea, #38130e);
+    --warning-soft: light-dark(#fdf3ec, #381e0c);
+    --warning-ink: light-dark(#934b04, #e69c48);
+    --info-soft: light-dark(#eef7fe, #092438);
+    --info-ink: light-dark(#0369a1, #57b6ee);
+}
+
+.dark {
+    color-scheme: dark;
+}
+
+/*
+ * One per building, see resources/js/lib/accent.ts. The order matters:
+ * neighbours stay distinct for colour-blind readers in both themes.
+ */
+[data-accent='green'] {
+    --accent: light-dark(#059669, #12996f);
+}
+
+[data-accent='orange'] {
+    --accent: light-dark(#e65100, #e0621f);
+}
+
+[data-accent='blue'] {
+    --accent: light-dark(#2563eb, #4f86f0);
+}
+
+[data-accent='pink'] {
+    --accent: light-dark(#cc25b0, #d24fbd);
+}
+
+[data-accent='amber'] {
+    --accent: light-dark(#c47a00, #c98a1e);
+}
+
+[data-accent='violet'] {
+    --accent: light-dark(#7c4ddb, #8f72ea);
+}
+
+[data-accent] {
+    --accent-soft: color-mix(in oklab, var(--accent) 12%, var(--card));
+    --accent-ink: color-mix(in oklab, var(--accent), light-dark(#000, #fff) 35%);
+}

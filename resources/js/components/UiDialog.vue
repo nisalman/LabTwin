@@ -16,32 +16,30 @@ watch(open, sync);
     <dialog
         ref="dialog"
         :aria-labelledby="titleId"
-        class="md-dialog m-auto w-[min(35rem,calc(100vw-2rem))] rounded-xl bg-surface-container-high p-6 text-on-surface shadow-3"
+        class="ui-dialog m-auto w-[min(30rem,calc(100vw-2rem))] rounded-lg border border-line bg-card p-5 text-ink shadow-float"
         @close="open = false"
         @mousedown.self="open = false"
     >
         <template v-if="open">
-            <h2 :id="titleId" class="mb-4 text-headline-sm">{{ title }}</h2>
+            <h2 :id="titleId" class="mb-4 text-title-lg">{{ title }}</h2>
             <slot />
         </template>
     </dialog>
 </template>
 
 <style scoped>
-.md-dialog::backdrop {
-    background: var(--color-scrim);
-    opacity: 0.4;
+.ui-dialog::backdrop {
+    background: rgb(0 0 0 / 0.45);
 }
 
-.md-dialog[open] {
-    animation: enter 300ms var(--ease-decelerate);
+.ui-dialog[open] {
+    animation: enter 200ms var(--ease-out);
 }
 
 @keyframes enter {
     from {
         opacity: 0;
-        transform: translateY(-1.5rem) scaleY(0.94);
-        transform-origin: top;
+        transform: translateY(-0.75rem);
     }
 }
 </style>
