@@ -30,3 +30,6 @@ Thumbs.db
 /resources/js/actions
 /resources/js/routes
 /resources/js/wayfinder
+
+# Photos of the sample data, copied by the database seeder
+/public/uploads/instruments/demo-*

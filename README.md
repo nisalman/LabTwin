@@ -2,7 +2,30 @@
 
 Finds laboratory instruments by their label. Scan the barcode to see the building, room and place an instrument belongs to, and record it when you move it.
 
-Built with Laravel 13, Vue 3, Inertia 3, Tailwind CSS 4 and Material 3.
+Built with Laravel 13, Vue 3, Inertia 3 and Tailwind CSS 4.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.webp">
+  <img src="docs/screenshots/overview.webp" alt="Overview with the number of instruments, charts by building and month, recent changes and the oldest calibration dates">
+</picture>
+
+## Screenshots
+
+| Instruments | One instrument |
+|---|---|
+| ![Table of instruments with photo, code, building, room and calibration date](docs/screenshots/instruments.webp) | ![A centrifuge with its location, details, photo and barcode label](docs/screenshots/instrument.webp) |
+| **Locations** | **Users** |
+| ![Buildings with their rooms and places, one colour per building](docs/screenshots/locations.webp) | ![Table of users with position and role](docs/screenshots/users.webp) |
+
+On a phone, in light and dark:
+
+<p>
+  <img src="docs/screenshots/phone-search.webp" width="32%" alt="Search results on a phone">
+  <img src="docs/screenshots/phone-instrument.webp" width="32%" alt="Location of an oscilloscope on a phone">
+  <img src="docs/screenshots/phone-overview.webp" width="32%" alt="Overview on a phone in the dark theme">
+</p>
+
+The screenshots show the sample data.
 
 ## Setup
 
@@ -16,7 +39,7 @@ composer setup
 php artisan migrate:fresh --seed
 ```
 
-The second command is optional. It **erases the database** and adds sample data with two accounts, `admin@example.org` and `user@example.org`, both with the password `password`.
+The second command is optional. It **erases the database** and adds sample data: 64 instruments with pictures in six buildings, and eight users. Sign in as `admin@example.org` or `user@example.org` with the password `password`.
 
 Start the server and Vite together:
 
