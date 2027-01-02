@@ -49,6 +49,14 @@ composer dev
 
 `.env.example` uses SQLite. For MySQL or MariaDB, set the `DB_` values in `.env`.
 
+### With Docker
+
+```bash
+docker compose up --build
+```
+
+This builds the frontend, creates a SQLite database and adds the sample data. Open http://localhost:8000 and sign in with a sample account from above. Set `LABTWIN_PORT` to use another port. `docker compose down -v` removes the container and the data.
+
 ## Who can do what
 
 | | Guest | User, Manager | Admin |
